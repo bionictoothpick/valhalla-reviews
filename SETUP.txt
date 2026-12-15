@@ -1,0 +1,20 @@
+HALL OF VALHALLA - the public reviews page
+==========================================
+
+This folder is the web page. The overlay writes reviews.json and reviews.js here after every
+!review end. Double-click index.html any time to see it locally.
+
+Putting it online (one time, about 5 minutes)
+1. On GitHub, create a new PUBLIC repo named  valhalla-reviews  (leave it completely empty:
+   no README, no license).
+2. Double-click setup_publish.bat in this folder. It makes this folder its own git repo and
+   pushes it. (Your twitch-overlay repo stays private; this folder is ignored by it.)
+3. On GitHub: valhalla-reviews > Settings > Pages > Source "Deploy from a branch",
+   Branch "main", folder "/ (root)" > Save.
+4. About a minute later the page is live at
+   https://bionictoothpick.github.io/valhalla-reviews/
+
+After that it's automatic: every !review end saves the review and pushes it, and the page
+updates within a minute or two. To turn that off, set AUTO_PUBLISH := false in
+games/review/review.gd. If you name the repo something else, change SITE_URL there too
+(that's the link !reviews posts in chat) and the URL in setup_publish.bat.
