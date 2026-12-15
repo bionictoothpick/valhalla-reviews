@@ -121,6 +121,14 @@ blockquote{margin:14px 0 6px;padding:10px 14px;border-left:3px solid var(--gold)
 .short{font-family:Cinzel,serif;font-size:19px;font-weight:700;color:var(--bone);margin-top:10px}
 .short em{font-style:normal;color:var(--blood)}
 
+h2 a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+h2 a:hover{border-bottom-color:currentColor}
+.play{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-family:Cinzel,serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-decoration:none;
+  padding:7px 14px;border-radius:999px;border:1px solid #fa5c5c88;color:#ffd9d9;background:#fa5c5c1f;transition:.2s}
+.play:hover{background:#fa5c5c40;border-color:#fa5c5c}
+.play.find{border-color:#ffffff30;color:var(--bone-dim);background:#ffffff0a}
+.play.find:hover{color:var(--bone);border-color:#ffffff60}
+.play:focus-visible,h2 a:focus-visible{outline:2px solid var(--frost);outline-offset:2px}
 details{margin-top:12px;border-top:1px dashed #ffffff1a;padding-top:10px}
 summary{cursor:pointer;font-size:13.5px;color:var(--frost);list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -234,6 +242,22 @@ footer a{color:var(--frost)}
     return `<div class="shield ${cls}${has ? "" : " none"}" title="${esc(sub)}"><span class="score">${has ? esc(num(v)) : "—"}</span><span class="who">${esc(who)}</span></div>`;
   }
 
+  // A saved link wins; otherwise search itch.io for the name (most games are jam games there)
+  const safe = u => /^https?:\/\//i.test(String(u || "")) ? String(u) : "";
+  function link(tries) {
+    for (let i = tries.length - 1; i >= 0; i--) { const u = safe(tries[i].link); if (u) return {url: u, exact: true}; }
+    return {url: "https://itch.io/search?q=" + encodeURIComponent(tries[tries.length - 1].game), exact: false};
+  }
+  function site(u) {
+    try { const h = new URL(u).hostname.replace(/^www\./, ""); return h.endsWith("itch.io") ? "itch.io" : h.includes("steampowered") ? "Steam" : h; } catch { return "the web"; }
+  }
+  function linkBits(tries) {
+    const l = link(tries);
+    const btn = `<a class="play${l.exact ? "" : " find"}" href="${esc(l.url)}" target="_blank" rel="noopener">${l.exact ? `▶ Play on ${esc(site(l.url))}` : "Find it on itch.io"} ↗</a>`;
+    const title = name => `<h2><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(name)}</a></h2>`;
+    return {btn, title};
+  }
+
   function history(tries) {
     if (tries.length < 2) return "";
     const items = tries.map((r, i) => r.valhalla
@@ -246,12 +270,13 @@ footer a{color:var(--frost)}
     const r = g.latest, n = g.tries.length;
     const tryTxt = n > 1 ? ` · ${ord(n)} try` : "";
     const delay = `style="animation-delay:${Math.min(i, 12) * 40}ms"`;
+    const L = linkBits(g.tries);
     if (r.valhalla) {
       const over = r.overtime_seconds ? ` <span>(+${clock(r.overtime_seconds)} in Valhalla)</span>` : "";
       const votes = r.chat_votes ? `${r.chat_votes} vote${r.chat_votes == 1 ? "" : "s"}` : "no votes";
       return `<article class="card v" ${delay}>
         <div class="top"><span class="badge v">⚔ Valhalla</span><span class="date">${date(r.date)}${tryTxt}</span></div>
-        <h2>${esc(r.game)}</h2>
+        ${L.title(r.game)}
         <div class="meta"><b>${clock(r.played_seconds)}</b> played${over}</div>
         <div class="shields">
           ${shield("", "BT", r.bt_score, "BT's score")}
@@ -260,13 +285,14 @@ footer a{color:var(--frost)}
         </div>
         <div class="verdict"><strong>${r.bt_score != null && r.chat_avg != null ? (Math.abs(r.bt_score - r.chat_avg) < 0.5 ? "BT and chat agree" : r.bt_score > r.chat_avg ? "BT liked it more" : "Chat liked it more") : "Worthy of a full review"}</strong> · Chat: ${votes}</div>
         ${r.note ? `<blockquote>“${esc(r.note)}”</blockquote>` : ""}
+        ${L.btn}
         ${history(g.tries)}
       </article>`;
     }
     const pct = Math.max(2, Math.min(100, (r.played_seconds / TRIAL) * 100));
     return `<article class="card s" ${delay}>
       <div class="top"><span class="badge s">Fell Short</span><span class="date">${date(r.date)}${tryTxt}</span></div>
-      <h2>${esc(r.game)}</h2>
+      ${L.title(r.game)}
       <div class="short"><em>${r.short_minutes} minute${r.short_minutes == 1 ? "" : "s"}</em> short of Valhalla</div>
       <div class="voyage" aria-label="Lasted ${clock(r.played_seconds)} of 5:00">
         <div class="track"><div class="fill" style="width:${pct}%"></div><div class="gate" title="Valhalla"></div>
@@ -275,6 +301,7 @@ footer a{color:var(--frost)}
         <div class="vlabels"><span>Lasted ${clock(r.played_seconds)}</span><span>5:00</span></div>
       </div>
       <div class="meta">${esc(r.comment)}</div>
+      ${L.btn}
       ${history(g.tries)}
     </article>`;
   }
