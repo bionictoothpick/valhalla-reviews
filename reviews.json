@@ -495,8 +495,24 @@
 			"requested_by": "",
 			"short_minutes": 3,
 			"valhalla": false
+		},
+		{
+			"bt_score": null,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"comment": "Count the Cat was 3 minutes short of making it to Valhalla and earning a full review.",
+			"date": "2026-12-16 10:28:02",
+			"game": "Count the Cat",
+			"id": 1797434882890,
+			"link": "https://innocent-soul.itch.io/count-the-cat",
+			"note": "",
+			"overtime_seconds": 0,
+			"played_seconds": 123,
+			"requested_by": "",
+			"short_minutes": 3,
+			"valhalla": false
 		}
 	],
 	"trial_seconds": 300,
-	"updated": "2026-12-16 10:24:37"
+	"updated": "2026-12-16 10:28:02"
 }
