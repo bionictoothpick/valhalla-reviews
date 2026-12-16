@@ -325,8 +325,24 @@ window.VALHALLA_REVIEWS = {
 			"requested_by": "",
 			"short_minutes": 0,
 			"valhalla": true
+		},
+		{
+			"bt_score": 8.0,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"comment": "0:07 made it to Valhalla and is worthy of a full review!",
+			"date": "2026-12-16 08:49:34",
+			"game": "0:07",
+			"id": 1797428974687,
+			"link": "https://placeholders.itch.io/007",
+			"note": "Well implement concept, but too difficult of a game for me.",
+			"overtime_seconds": 46,
+			"played_seconds": 346,
+			"requested_by": "Bionic_Toothpick",
+			"short_minutes": 0,
+			"valhalla": true
 		}
 	],
 	"trial_seconds": 300,
-	"updated": "2026-12-16 08:36:09"
+	"updated": "2026-12-16 08:49:34"
 };
