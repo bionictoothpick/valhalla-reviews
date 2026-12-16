@@ -543,8 +543,24 @@
 			"requested_by": "",
 			"short_minutes": 3,
 			"valhalla": false
+		},
+		{
+			"bt_score": null,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"comment": "The Friendliest Skunk was 2 minutes short of making it to Valhalla and earning a full review.",
+			"date": "2026-12-16 10:40:15",
+			"game": "The Friendliest Skunk",
+			"id": 1797435615661,
+			"link": "https://yarally1.itch.io/the-friendliest-skunk",
+			"note": "",
+			"overtime_seconds": 0,
+			"played_seconds": 220,
+			"requested_by": "",
+			"short_minutes": 2,
+			"valhalla": false
 		}
 	],
 	"trial_seconds": 300,
-	"updated": "2026-12-16 10:35:10"
+	"updated": "2026-12-16 10:40:15"
 }
