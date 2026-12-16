@@ -309,8 +309,24 @@ window.VALHALLA_REVIEWS = {
 			"requested_by": "",
 			"short_minutes": 0,
 			"valhalla": true
+		},
+		{
+			"bt_score": 7.0,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"comment": "Krias 123d made it to Valhalla and is worthy of a full review!",
+			"date": "2026-12-16 08:36:09",
+			"game": "Krias 123d",
+			"id": 1797428169247,
+			"link": "https://krias.itch.io/123d",
+			"note": "While the game has an interesting style, and the switching dimensions is helpful, I would need to spend more time with it to determine if it would be on my regular playlist.",
+			"overtime_seconds": 461,
+			"played_seconds": 761,
+			"requested_by": "",
+			"short_minutes": 0,
+			"valhalla": true
 		}
 	],
 	"trial_seconds": 300,
-	"updated": "2026-12-16 08:20:36"
+	"updated": "2026-12-16 08:36:09"
 };
