@@ -559,8 +559,24 @@
 			"requested_by": "",
 			"short_minutes": 2,
 			"valhalla": false
+		},
+		{
+			"bt_score": 7.0,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"comment": "Sundial made it to Valhalla and is worthy of a full review!",
+			"date": "2026-12-16 10:46:52",
+			"game": "Sundial",
+			"id": 1797436012406,
+			"link": "https://voxelith.itch.io/sundial",
+			"note": "This game has caught my interest, and even though I have no idea what I am supposed to do, I'll play again.",
+			"overtime_seconds": 54,
+			"played_seconds": 354,
+			"requested_by": "",
+			"short_minutes": 0,
+			"valhalla": true
 		}
 	],
 	"trial_seconds": 300,
-	"updated": "2026-12-16 10:40:15"
+	"updated": "2026-12-16 10:46:52"
 }
