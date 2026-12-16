@@ -172,6 +172,8 @@ details li.ok{color:var(--gold-hi)}
 .cats b{font-family:Cinzel,serif;font-size:12.5px;letter-spacing:.06em;color:#f3e3b8;margin-right:6px}
 .warn{margin-top:12px;padding:8px 12px;border-radius:8px;background:#c9493a22;border:1px solid #c9493a66;color:#ffd9d4;font-size:13.5px}
 .jam{display:inline-block;margin-top:6px;font-size:13px;color:#ffd9d9;text-decoration:none;border-bottom:1px dotted #fa5c5c99}
+.req{font-size:13.5px;color:var(--frost);margin:-2px 0 6px}
+.req b{font-weight:500}
 .play.vod{border-color:#9146ff99;color:#e3d4ff;background:#9146ff22;margin-left:6px}
 .play.vod:hover{background:#9146ff44;border-color:#9146ff}
 .empty{text-align:center;padding:70px 20px 90px;color:var(--bone-dim)}
@@ -336,6 +338,7 @@ footer a{color:var(--frost)}
     const tryTxt = n > 1 ? ` · ${ord(n)} try` : "";
     const delay = `style="animation-delay:${Math.min(i, 12) * 40}ms"`;
     const L = linkBits(g.tries);
+    const req = r.requested_by ? `<div class="req">Requested by <b>@${esc(r.requested_by)}</b></div>` : "";
     if (g.old) {
       const meta = [r.publisher, r.year, r.system].filter(Boolean).map(esc).join(" · ");
       const tp = Number(r.toothpicks) || 0;
@@ -361,6 +364,7 @@ footer a{color:var(--frost)}
       return `<article class="card v" ${delay}>
         <div class="top"><span class="badge v">⚔ Valhalla</span><span class="date">${date(r.date)}${tryTxt}</span></div>
         ${L.title(r.game)}
+        ${req}
         <div class="meta"><b>${clock(r.played_seconds)}</b> played${over}</div>
         <div class="shields">
           ${shield("", "BT", r.bt_score, "BT's score")}
@@ -377,6 +381,7 @@ footer a{color:var(--frost)}
     return `<article class="card s" ${delay}>
       <div class="top"><span class="badge s">Fell Short</span><span class="date">${date(r.date)}${tryTxt}</span></div>
       ${L.title(r.game)}
+      ${req}
       <div class="short"><em>${r.short_minutes} minute${r.short_minutes == 1 ? "" : "s"}</em> short of Valhalla</div>
       <div class="voyage" aria-label="Lasted ${clock(r.played_seconds)} of 5:00">
         <div class="track"><div class="fill" style="width:${pct}%"></div><div class="gate" title="Valhalla"></div>
