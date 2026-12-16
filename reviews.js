@@ -399,8 +399,24 @@ window.VALHALLA_REVIEWS = {
 			"requested_by": "",
 			"short_minutes": 0,
 			"valhalla": true
+		},
+		{
+			"bt_score": null,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"comment": "ROCKets.com was 3 minutes short of making it to Valhalla and earning a full review.",
+			"date": "2026-12-16 09:32:49",
+			"game": "ROCKets.com",
+			"id": 1797431569861,
+			"link": "https://gasgiant.itch.io/rockets-com",
+			"note": "",
+			"overtime_seconds": 0,
+			"played_seconds": 165,
+			"requested_by": "",
+			"short_minutes": 3,
+			"valhalla": false
 		}
 	],
 	"trial_seconds": 300,
-	"updated": "2026-12-16 09:28:46"
+	"updated": "2026-12-16 09:32:49"
 };
