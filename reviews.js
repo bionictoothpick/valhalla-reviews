@@ -415,8 +415,24 @@ window.VALHALLA_REVIEWS = {
 			"requested_by": "",
 			"short_minutes": 3,
 			"valhalla": false
+		},
+		{
+			"bt_score": null,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"comment": "Count Your Clones was 2 minutes short of making it to Valhalla and earning a full review.",
+			"date": "2026-12-16 09:40:13",
+			"game": "Count Your Clones",
+			"id": 1797432013540,
+			"link": "https://malonov42.itch.io/count-your-clones",
+			"note": "",
+			"overtime_seconds": 0,
+			"played_seconds": 232,
+			"requested_by": "",
+			"short_minutes": 2,
+			"valhalla": false
 		}
 	],
 	"trial_seconds": 300,
-	"updated": "2026-12-16 09:32:49"
+	"updated": "2026-12-16 09:40:13"
 };
