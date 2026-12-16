@@ -447,8 +447,24 @@
 			"requested_by": "",
 			"short_minutes": 0,
 			"valhalla": true
+		},
+		{
+			"bt_score": 7.1,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"comment": "Watchknight made it to Valhalla and is worthy of a full review!",
+			"date": "2026-12-16 10:07:22",
+			"game": "Watchknight",
+			"id": 1797433642338,
+			"link": "https://badpiggy.itch.io/watchknight",
+			"note": "The game has interesting dynamics. It's not too complex, but by the third level I felt a little uncoordinated.",
+			"overtime_seconds": 61,
+			"played_seconds": 361,
+			"requested_by": "",
+			"short_minutes": 0,
+			"valhalla": true
 		}
 	],
 	"trial_seconds": 300,
-	"updated": "2026-12-16 09:58:32"
+	"updated": "2026-12-16 10:07:22"
 }
