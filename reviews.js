@@ -341,8 +341,24 @@ window.VALHALLA_REVIEWS = {
 			"requested_by": "Bionic_Toothpick",
 			"short_minutes": 0,
 			"valhalla": true
+		},
+		{
+			"bt_score": null,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"comment": "Time Management was 4 minutes short of making it to Valhalla and earning a full review.",
+			"date": "2026-12-16 08:52:19",
+			"game": "Time Management",
+			"id": 1797429139840,
+			"link": "https://crazium.itch.io/time-management",
+			"note": "",
+			"overtime_seconds": 0,
+			"played_seconds": 106,
+			"requested_by": "",
+			"short_minutes": 4,
+			"valhalla": false
 		}
 	],
 	"trial_seconds": 300,
-	"updated": "2026-12-16 08:49:34"
+	"updated": "2026-12-16 08:52:19"
 };
