@@ -463,8 +463,24 @@
 			"requested_by": "",
 			"short_minutes": 0,
 			"valhalla": true
+		},
+		{
+			"bt_score": 9.0,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"comment": "Windup made it to Valhalla and is worthy of a full review!",
+			"date": "2026-12-16 10:20:27",
+			"game": "Windup",
+			"id": 1797434427510,
+			"link": "https://soeren-v.itch.io/jam-2026",
+			"note": "Well done game with precise controls. Certainly worthy of an expansion.",
+			"overtime_seconds": 275,
+			"played_seconds": 575,
+			"requested_by": "",
+			"short_minutes": 0,
+			"valhalla": true
 		}
 	],
 	"trial_seconds": 300,
-	"updated": "2026-12-16 10:07:22"
+	"updated": "2026-12-16 10:20:27"
 }
