@@ -357,8 +357,24 @@ window.VALHALLA_REVIEWS = {
 			"requested_by": "",
 			"short_minutes": 4,
 			"valhalla": false
+		},
+		{
+			"bt_score": 5.0,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"comment": "How to Crab to Zero made it to Valhalla and is worthy of a full review!",
+			"date": "2026-12-16 09:08:52",
+			"game": "How to Crab to Zero",
+			"id": 1797430132204,
+			"link": "https://itch.io/jam/gmtk-jam-2026/rate/4830129",
+			"note": "I want to revisit this game and see if it really is solvable. If it is, the review will go WAY up! I like these types of puzzles.",
+			"overtime_seconds": 586,
+			"played_seconds": 886,
+			"requested_by": "",
+			"short_minutes": 0,
+			"valhalla": true
 		}
 	],
 	"trial_seconds": 300,
-	"updated": "2026-12-16 08:52:19"
+	"updated": "2026-12-16 09:08:52"
 };
