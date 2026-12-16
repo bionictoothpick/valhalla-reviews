@@ -479,8 +479,24 @@
 			"requested_by": "",
 			"short_minutes": 0,
 			"valhalla": true
+		},
+		{
+			"bt_score": null,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"comment": "The Deepest Dive was 3 minutes short of making it to Valhalla and earning a full review.",
+			"date": "2026-12-16 10:24:37",
+			"game": "The Deepest Dive",
+			"id": 1797434677784,
+			"link": "https://zuizi.itch.io/the-deepest-dive",
+			"note": "",
+			"overtime_seconds": 0,
+			"played_seconds": 142,
+			"requested_by": "",
+			"short_minutes": 3,
+			"valhalla": false
 		}
 	],
 	"trial_seconds": 300,
-	"updated": "2026-12-16 10:20:27"
+	"updated": "2026-12-16 10:24:37"
 }
