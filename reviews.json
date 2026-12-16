@@ -302,13 +302,15 @@
 			"date": "2026-12-16 08:20:36",
 			"game": "Picture Day",
 			"id": 1797427236603,
+			"legacy": false,
 			"link": "https://benjamdev.itch.io/picture-day",
 			"note": "Mind boggling and trains both sides of my brain. I prefer the keyboard over controller.",
 			"overtime_seconds": 390,
 			"played_seconds": 690,
 			"requested_by": "",
 			"short_minutes": 0,
-			"valhalla": true
+			"valhalla": true,
+			"vod": ""
 		},
 		{
 			"bt_score": 7.0,
@@ -318,13 +320,15 @@
 			"date": "2026-12-16 08:36:09",
 			"game": "Krias 123d",
 			"id": 1797428169247,
+			"legacy": false,
 			"link": "https://krias.itch.io/123d",
 			"note": "While the game has an interesting style, and the switching dimensions is helpful, I would need to spend more time with it to determine if it would be on my regular playlist.",
 			"overtime_seconds": 461,
 			"played_seconds": 761,
 			"requested_by": "",
 			"short_minutes": 0,
-			"valhalla": true
+			"valhalla": true,
+			"vod": ""
 		},
 		{
 			"bt_score": 8.0,
@@ -334,13 +338,15 @@
 			"date": "2026-12-16 08:49:34",
 			"game": "0:07",
 			"id": 1797428974687,
+			"legacy": false,
 			"link": "https://placeholders.itch.io/007",
 			"note": "Well implement concept, but too difficult of a game for me.",
 			"overtime_seconds": 46,
 			"played_seconds": 346,
 			"requested_by": "Bionic_Toothpick",
 			"short_minutes": 0,
-			"valhalla": true
+			"valhalla": true,
+			"vod": ""
 		},
 		{
 			"bt_score": null,
@@ -350,13 +356,15 @@
 			"date": "2026-12-16 08:52:19",
 			"game": "Time Management",
 			"id": 1797429139840,
+			"legacy": false,
 			"link": "https://crazium.itch.io/time-management",
 			"note": "",
 			"overtime_seconds": 0,
 			"played_seconds": 106,
 			"requested_by": "",
 			"short_minutes": 4,
-			"valhalla": false
+			"valhalla": false,
+			"vod": ""
 		},
 		{
 			"bt_score": 5.0,
@@ -366,15 +374,33 @@
 			"date": "2026-12-16 09:08:52",
 			"game": "How to Crab to Zero",
 			"id": 1797430132204,
+			"legacy": false,
 			"link": "https://itch.io/jam/gmtk-jam-2026/rate/4830129",
 			"note": "I want to revisit this game and see if it really is solvable. If it is, the review will go WAY up! I like these types of puzzles.",
 			"overtime_seconds": 586,
 			"played_seconds": 886,
 			"requested_by": "",
 			"short_minutes": 0,
+			"valhalla": true,
+			"vod": ""
+		},
+		{
+			"bt_score": 1.0,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"comment": "Crossword For Coloring Walls 12/14/26 made it to Valhalla and is worthy of a full review!",
+			"date": "2026-12-16 09:28:46",
+			"game": "Crossword For Coloring Walls 12/14/26",
+			"id": 1797431326737,
+			"link": "https://www.dictionary.com/games/crossword",
+			"note": "Completed with a score of 93%",
+			"overtime_seconds": 305,
+			"played_seconds": 605,
+			"requested_by": "",
+			"short_minutes": 0,
 			"valhalla": true
 		}
 	],
 	"trial_seconds": 300,
-	"updated": "2026-12-16 09:08:52"
+	"updated": "2026-12-16 09:28:46"
 }
