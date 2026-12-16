@@ -431,8 +431,24 @@ window.VALHALLA_REVIEWS = {
 			"requested_by": "",
 			"short_minutes": 2,
 			"valhalla": false
+		},
+		{
+			"bt_score": 9.0,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"comment": "The Count is Down made it to Valhalla and is worthy of a full review!",
+			"date": "2026-12-16 09:58:32",
+			"game": "The Count is Down",
+			"id": 1797433112156,
+			"link": "https://icoso.itch.io/the-count-is-down",
+			"note": "This is fun. It's a platformer with a little bit of flappy bird mechanism, and reminds me of Mario vs. Donkey Kong",
+			"overtime_seconds": 569,
+			"played_seconds": 869,
+			"requested_by": "",
+			"short_minutes": 0,
+			"valhalla": true
 		}
 	],
 	"trial_seconds": 300,
-	"updated": "2026-12-16 09:40:13"
+	"updated": "2026-12-16 09:58:32"
 };
