@@ -392,13 +392,15 @@
 			"date": "2026-12-16 09:28:46",
 			"game": "Crossword For Coloring Walls 12/14/26",
 			"id": 1797431326737,
+			"legacy": false,
 			"link": "https://www.dictionary.com/games/crossword",
 			"note": "Completed with a score of 93%",
 			"overtime_seconds": 305,
 			"played_seconds": 605,
 			"requested_by": "",
 			"short_minutes": 0,
-			"valhalla": true
+			"valhalla": true,
+			"vod": ""
 		},
 		{
 			"bt_score": null,
@@ -408,13 +410,15 @@
 			"date": "2026-12-16 09:32:49",
 			"game": "ROCKets.com",
 			"id": 1797431569861,
+			"legacy": false,
 			"link": "https://gasgiant.itch.io/rockets-com",
 			"note": "",
 			"overtime_seconds": 0,
 			"played_seconds": 165,
 			"requested_by": "",
 			"short_minutes": 3,
-			"valhalla": false
+			"valhalla": false,
+			"vod": ""
 		},
 		{
 			"bt_score": null,
@@ -424,13 +428,15 @@
 			"date": "2026-12-16 09:40:13",
 			"game": "Count Your Clones",
 			"id": 1797432013540,
+			"legacy": false,
 			"link": "https://malonov42.itch.io/count-your-clones",
 			"note": "",
 			"overtime_seconds": 0,
 			"played_seconds": 232,
 			"requested_by": "",
 			"short_minutes": 2,
-			"valhalla": false
+			"valhalla": false,
+			"vod": ""
 		},
 		{
 			"bt_score": 9.0,
@@ -440,13 +446,15 @@
 			"date": "2026-12-16 09:58:32",
 			"game": "The Count is Down",
 			"id": 1797433112156,
+			"legacy": false,
 			"link": "https://icoso.itch.io/the-count-is-down",
 			"note": "This is fun. It's a platformer with a little bit of flappy bird mechanism, and reminds me of Mario vs. Donkey Kong",
 			"overtime_seconds": 569,
 			"played_seconds": 869,
 			"requested_by": "",
 			"short_minutes": 0,
-			"valhalla": true
+			"valhalla": true,
+			"vod": ""
 		},
 		{
 			"bt_score": 7.1,
@@ -456,13 +464,15 @@
 			"date": "2026-12-16 10:07:22",
 			"game": "Watchknight",
 			"id": 1797433642338,
+			"legacy": false,
 			"link": "https://badpiggy.itch.io/watchknight",
 			"note": "The game has interesting dynamics. It's not too complex, but by the third level I felt a little uncoordinated.",
 			"overtime_seconds": 61,
 			"played_seconds": 361,
 			"requested_by": "",
 			"short_minutes": 0,
-			"valhalla": true
+			"valhalla": true,
+			"vod": ""
 		},
 		{
 			"bt_score": 9.0,
@@ -472,13 +482,15 @@
 			"date": "2026-12-16 10:20:27",
 			"game": "Windup",
 			"id": 1797434427510,
+			"legacy": false,
 			"link": "https://soeren-v.itch.io/jam-2026",
 			"note": "Well done game with precise controls. Certainly worthy of an expansion.",
 			"overtime_seconds": 275,
 			"played_seconds": 575,
 			"requested_by": "",
 			"short_minutes": 0,
-			"valhalla": true
+			"valhalla": true,
+			"vod": ""
 		},
 		{
 			"bt_score": null,
@@ -488,13 +500,15 @@
 			"date": "2026-12-16 10:24:37",
 			"game": "The Deepest Dive",
 			"id": 1797434677784,
+			"legacy": false,
 			"link": "https://zuizi.itch.io/the-deepest-dive",
 			"note": "",
 			"overtime_seconds": 0,
 			"played_seconds": 142,
 			"requested_by": "",
 			"short_minutes": 3,
-			"valhalla": false
+			"valhalla": false,
+			"vod": ""
 		},
 		{
 			"bt_score": null,
@@ -504,13 +518,15 @@
 			"date": "2026-12-16 10:28:02",
 			"game": "Count the Cat",
 			"id": 1797434882890,
+			"legacy": false,
 			"link": "https://innocent-soul.itch.io/count-the-cat",
 			"note": "",
 			"overtime_seconds": 0,
 			"played_seconds": 123,
 			"requested_by": "",
 			"short_minutes": 3,
-			"valhalla": false
+			"valhalla": false,
+			"vod": ""
 		},
 		{
 			"bt_score": null,
@@ -520,13 +536,15 @@
 			"date": "2026-12-16 10:30:48",
 			"game": "This World Ended",
 			"id": 1797435048195,
+			"legacy": false,
 			"link": "https://brysonmcbee.itch.io/this-world-is-ending",
 			"note": "",
 			"overtime_seconds": 0,
 			"played_seconds": 14,
 			"requested_by": "",
 			"short_minutes": 5,
-			"valhalla": false
+			"valhalla": false,
+			"vod": ""
 		},
 		{
 			"bt_score": null,
@@ -536,13 +554,15 @@
 			"date": "2026-12-16 10:35:10",
 			"game": "Neon Trace",
 			"id": 1797435310952,
+			"legacy": false,
 			"link": "https://soulartoys.itch.io/neon-trace",
 			"note": "",
 			"overtime_seconds": 0,
 			"played_seconds": 135,
 			"requested_by": "",
 			"short_minutes": 3,
-			"valhalla": false
+			"valhalla": false,
+			"vod": ""
 		},
 		{
 			"bt_score": null,
@@ -552,13 +572,15 @@
 			"date": "2026-12-16 10:40:15",
 			"game": "The Friendliest Skunk",
 			"id": 1797435615661,
+			"legacy": false,
 			"link": "https://yarally1.itch.io/the-friendliest-skunk",
 			"note": "",
 			"overtime_seconds": 0,
 			"played_seconds": 220,
 			"requested_by": "",
 			"short_minutes": 2,
-			"valhalla": false
+			"valhalla": false,
+			"vod": ""
 		},
 		{
 			"bt_score": 7.0,
@@ -568,15 +590,33 @@
 			"date": "2026-12-16 10:46:52",
 			"game": "Sundial",
 			"id": 1797436012406,
+			"legacy": false,
 			"link": "https://voxelith.itch.io/sundial",
 			"note": "This game has caught my interest, and even though I have no idea what I am supposed to do, I'll play again.",
 			"overtime_seconds": 54,
 			"played_seconds": 354,
 			"requested_by": "",
 			"short_minutes": 0,
+			"valhalla": true,
+			"vod": ""
+		},
+		{
+			"bt_score": 7.0,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"comment": "SUNSET GP made it to Valhalla and is worthy of a full review!",
+			"date": "2026-12-17 08:17:09",
+			"game": "SUNSET GP",
+			"id": 1797513429534,
+			"link": "https://locomotion-games.itch.io/sunset-gp",
+			"note": "This game shows so much promise. It reminds me of Burnout, one of my favorite racers. Add a little more destruction derby style and I'll be back.",
+			"overtime_seconds": 679,
+			"played_seconds": 979,
+			"requested_by": "Bionic_Toothpick",
+			"short_minutes": 0,
 			"valhalla": true
 		}
 	],
 	"trial_seconds": 300,
-	"updated": "2026-12-16 10:46:52"
+	"updated": "2026-12-17 08:17:09"
 }
