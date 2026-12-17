@@ -608,15 +608,34 @@ window.VALHALLA_REVIEWS = {
 			"date": "2026-12-17 08:17:09",
 			"game": "SUNSET GP",
 			"id": 1797513429534,
+			"legacy": false,
 			"link": "https://locomotion-games.itch.io/sunset-gp",
 			"note": "This game shows so much promise. It reminds me of Burnout, one of my favorite racers. Add a little more destruction derby style and I'll be back.",
 			"overtime_seconds": 679,
 			"played_seconds": 979,
 			"requested_by": "Bionic_Toothpick",
 			"short_minutes": 0,
+			"valhalla": true,
+			"vod": ""
+		},
+		{
+			"bt_score": 8.0,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"comment": "Carry the light made it to Valhalla and is worthy of a full review!",
+			"date": "2026-12-17 09:10:02",
+			"game": "Carry the light",
+			"id": 1797516602537,
+			"link": "https://atlas-house.itch.io/carry-the-light",
+			"note": "This game belongs on my steam deck! I want to see how complete it is...amazing that it has so much depth for a game jam. AI Browser Game Jam 5 https://itch.io/jam/ai-jam-5/rate/5194124",
+			"overtime_seconds": 104,
+			"played_seconds": 704,
+			"requested_by": "",
+			"short_minutes": 0,
+			"trial_seconds": 600,
 			"valhalla": true
 		}
 	],
-	"trial_seconds": 300,
-	"updated": "2026-12-17 08:17:09"
+	"trial_seconds": 600,
+	"updated": "2026-12-17 09:10:02"
 };
