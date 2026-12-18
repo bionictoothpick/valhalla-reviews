@@ -845,8 +845,30 @@ window.VALHALLA_REVIEWS = {
 			"valhalla": false,
 			"video": "",
 			"vod": ""
+		},
+		{
+			"bt_score": null,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"clip": "",
+			"comment": "Boat Noodles Extra Drama was 4 minutes short of making it to Valhalla and earning a full review.",
+			"date": "2026-12-18 09:17:13",
+			"game": "Boat Noodles Extra Drama",
+			"genre": "",
+			"id": 1797603433497,
+			"link": "https://frontier115studio.itch.io/boat-noodles-extra-drama",
+			"note": "",
+			"overtime_seconds": 0,
+			"played_seconds": 371,
+			"requested_by": "",
+			"short_minutes": 4,
+			"start_unix": 1797603062,
+			"trial_seconds": 600,
+			"valhalla": false,
+			"video": "",
+			"vod": ""
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-18 09:08:25"
+	"updated": "2026-12-18 09:17:13"
 };
