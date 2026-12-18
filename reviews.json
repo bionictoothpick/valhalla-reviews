@@ -850,7 +850,7 @@
 			"bt_score": null,
 			"chat_avg": null,
 			"chat_votes": 0,
-			"clip": "",
+			"clip": "https://www.twitch.tv/bionic_toothpick/clip/BovineCulturedLorisDansGame-Uj6wK5P-yZcOgGTl",
 			"comment": "Boat Noodles Extra Drama was 4 minutes short of making it to Valhalla and earning a full review.",
 			"date": "2026-12-18 09:17:13",
 			"game": "Boat Noodles Extra Drama",
@@ -870,5 +870,5 @@
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-18 09:17:13"
+	"updated": "2026-12-18 09:17:29"
 }
