@@ -828,7 +828,7 @@ window.VALHALLA_REVIEWS = {
 			"bt_score": null,
 			"chat_avg": null,
 			"chat_votes": 0,
-			"clip": "",
+			"clip": "https://www.twitch.tv/bionic_toothpick/clip/AntediluvianAgitatedZucchiniTheTarFu-ELQ2fdHbYR5K9rrU",
 			"comment": "One More Hand was 6 minutes short of making it to Valhalla and earning a full review.",
 			"date": "2026-12-18 09:08:09",
 			"game": "One More Hand",
@@ -848,5 +848,5 @@ window.VALHALLA_REVIEWS = {
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-18 09:08:09"
+	"updated": "2026-12-18 09:08:25"
 };
