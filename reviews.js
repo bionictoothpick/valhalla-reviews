@@ -806,7 +806,7 @@ window.VALHALLA_REVIEWS = {
 			"bt_score": null,
 			"chat_avg": null,
 			"chat_votes": 0,
-			"clip": "",
+			"clip": "https://www.twitch.tv/bionic_toothpick/clip/VivaciousFlaccidTireTBTacoLeft-TNcht2Cr47kub-gL",
 			"comment": "El Super Loco Crazy Ninja was 9 minutes short of making it to Valhalla and earning a full review.",
 			"date": "2026-12-18 09:01:21",
 			"game": "El Super Loco Crazy Ninja",
@@ -826,5 +826,5 @@ window.VALHALLA_REVIEWS = {
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-18 09:01:21"
+	"updated": "2026-12-18 09:01:47"
 };
