@@ -779,8 +779,30 @@ window.VALHALLA_REVIEWS = {
 			"valhalla": true,
 			"video": "",
 			"vod": ""
+		},
+		{
+			"bt_score": null,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"clip": "",
+			"comment": "The Rebellion Fists of the Fallen City was 3 minutes short of making it to Valhalla and earning a full review.",
+			"date": "2026-12-18 08:51:12",
+			"game": "The Rebellion Fists of the Fallen City",
+			"genre": "",
+			"id": 1797601872479,
+			"link": "https://numchucksstudios.itch.io/therebellion",
+			"note": "",
+			"overtime_seconds": 0,
+			"played_seconds": 439,
+			"requested_by": "",
+			"short_minutes": 3,
+			"start_unix": 1797601433,
+			"trial_seconds": 600,
+			"valhalla": false,
+			"video": "",
+			"vod": ""
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-18 08:24:22"
+	"updated": "2026-12-18 08:51:12"
 };
