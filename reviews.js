@@ -801,8 +801,30 @@ window.VALHALLA_REVIEWS = {
 			"valhalla": false,
 			"video": "",
 			"vod": ""
+		},
+		{
+			"bt_score": null,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"clip": "",
+			"comment": "El Super Loco Crazy Ninja was 9 minutes short of making it to Valhalla and earning a full review.",
+			"date": "2026-12-18 09:01:21",
+			"game": "El Super Loco Crazy Ninja",
+			"genre": "",
+			"id": 1797602481158,
+			"link": "https://shadowblade-surgebound-ninja.lovable.app/",
+			"note": "",
+			"overtime_seconds": 0,
+			"played_seconds": 82,
+			"requested_by": "",
+			"short_minutes": 9,
+			"start_unix": 1797602399,
+			"trial_seconds": 600,
+			"valhalla": false,
+			"video": "",
+			"vod": ""
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-18 08:51:28"
+	"updated": "2026-12-18 09:01:21"
 };
