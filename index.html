@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Hall of Valhalla · Bionic_Toothpick's Game Trials</title>
-<meta name="description" content="Every game gets a ten-minute voyage to prove itself on Bionic_Toothpick's stream. The worthy reach Valhalla.">
+<meta name="description" content="Every game sets sail on a ten-minute voyage to Valhalla. Will it earn a review or sink on the way?">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Noto+Sans+Runic&display=swap" rel="stylesheet">
@@ -174,8 +174,15 @@ details li.ok{color:var(--gold-hi)}
 .warn{margin-top:12px;padding:8px 12px;border-radius:8px;background:#c9493a22;border:1px solid #c9493a66;color:#ffd9d4;font-size:13.5px}
 .jam{display:inline-block;margin-top:6px;font-size:13px;color:#ffd9d9;text-decoration:none;border-bottom:1px dotted #fa5c5c99}
 .req{font-size:13.5px;color:var(--frost);margin:-2px 0 6px}
+.genres{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.genres span{font-family:Cinzel,serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;
+  background:#ffffff12;border:1px solid #ffffff26;color:var(--bone-dim)}
+.card.v .genres span{background:#e8b94a1c;border-color:#e8b94a55;color:var(--gold-hi)}
+.play{margin-right:6px}
+.play.clipb{border-color:#9146ff99;color:#e3d4ff;background:#9146ff22}
+.play.clipb:hover{background:#9146ff44;border-color:#9146ff}
 .req b{font-weight:500}
-.play.vod{border-color:#9146ff99;color:#e3d4ff;background:#9146ff22;margin-left:6px}
+.play.vod{border-color:#5ff3ff66;color:#d8f6ff;background:#5ff3ff14}
 .play.vod:hover{background:#9146ff44;border-color:#9146ff}
 .empty{text-align:center;padding:70px 20px 90px;color:var(--bone-dim)}
 .empty .big{font-family:Cinzel,serif;font-size:26px;color:var(--bone);margin:10px 0 6px}
@@ -194,7 +201,7 @@ footer a{color:var(--frost)}
   <div class="runes" aria-hidden="true">ᚹ ᚨ ᛚ ᚺ ᚨ ᛚ ᛚ ᚨ</div>
   <div class="kicker">Bionic_Toothpick's Game Trials</div>
   <h1>The Hall of Valhalla</h1>
-  <p class="tagline">Every game sets sail on a <b>ten-minute voyage</b>. Make it all the way and it reaches Valhalla for a full review from BT and chat. Sink on the way, and the saga remembers by how much.</p>
+  <p class="tagline">Every game sets sail on a <b>ten-minute voyage</b> to Valhalla. Will it earn a review or sink on the way?</p>
   <svg class="mountains" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
     <defs><linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2a48"/><stop offset="1" stop-color="#070b16"/></linearGradient>
     <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121c33"/><stop offset="1" stop-color="#070b16"/></linearGradient></defs>
@@ -216,6 +223,7 @@ footer a{color:var(--frost)}
     </div>
     <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#efe4cc" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
       <input id="q" type="search" placeholder="Search the sagas…" aria-label="Search games"></label>
+    <select id="genre" aria-label="Genre"><option value="">All genres</option></select>
     <select id="sort" aria-label="Sort by">
       <option value="new">Newest first</option>
       <option value="bt">BT's score</option>
@@ -301,14 +309,19 @@ footer a{color:var(--frost)}
   function site(u) {
     try { const h = new URL(u).hostname.replace(/^www\./, ""); return h.endsWith("itch.io") ? "itch.io" : h.includes("steampowered") ? "Steam" : h; } catch { return "the web"; }
   }
+  const genresOf = r => String(r.genre || "").split(/[,/]/).map(x => x.trim()).filter(Boolean);
+
   function linkBits(tries) {
     const l = link(tries);
     const oldNoLink = tries.every(t => t.legacy) && !l.exact && !tries.some(t => t.jam);
     const btn = oldNoLink ? "" : `<a class="play${l.exact ? "" : " find"}" href="${esc(l.url)}" target="_blank" rel="noopener">${l.exact ? `▶ Play on ${esc(site(l.url))}` : "Find it on itch.io"} ↗</a>`;
     const title = name => oldNoLink ? `<h2>${esc(name)}</h2>` : `<h2><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(name)}</a></h2>`;
-    let vod = "";
-    for (let i = tries.length - 1; i >= 0; i--) { const u = safe(tries[i].vod); if (u) { vod = `<a class="play vod" href="${esc(u)}" target="_blank" rel="noopener">◉ Watch the review ↗</a>`; break; } }
-    return {btn: btn + vod, title};
+    // the newest try that has them: the clip of the big moment, and the whole review (your video first, else the Twitch broadcast)
+    const newest = f => { for (let i = tries.length - 1; i >= 0; i--) { const u = safe(f(tries[i])); if (u) return u; } return ""; };
+    const clip = newest(t => t.clip), full = newest(t => t.video || t.vod);
+    const extra = (clip ? `<a class="play clipb" href="${esc(clip)}" target="_blank" rel="noopener">▶ Watch the moment ↗</a>` : "")
+                + (full ? `<a class="play vod" href="${esc(full)}" target="_blank" rel="noopener">◉ Watch the full review ↗</a>` : "");
+    return {btn: btn + extra, title};
   }
 
   // "Line one, Line two— Line three": break after the dash, and at the last ", Capital" before it
@@ -339,7 +352,8 @@ footer a{color:var(--frost)}
     const tryTxt = n > 1 ? ` · ${ord(n)} try` : "";
     const delay = `style="animation-delay:${Math.min(i, 12) * 40}ms"`;
     const L = linkBits(g.tries);
-    const req = r.requested_by ? `<div class="req">Requested by <b>@${esc(r.requested_by)}</b></div>` : "";
+    const req = (r.requested_by ? `<div class="req">Requested by <b>@${esc(r.requested_by)}</b></div>` : "")
+              + (genresOf(r).length ? `<div class="genres">${genresOf(r).map(x => `<span>${esc(x)}</span>`).join("")}</div>` : "");
     if (g.old) {
       const meta = [r.publisher, r.year, r.system].filter(Boolean).map(esc).join(" · ");
       const tp = Number(r.toothpicks) || 0;
@@ -401,7 +415,17 @@ footer a{color:var(--frost)}
     stats(all);
     const q = key(document.getElementById("q").value);
     const sort = document.getElementById("sort").value;
-    const match = g => !q || key(g.latest.game).includes(q);
+    const gsel = document.getElementById("genre");
+    const known = [...new Set(all.flatMap(g => genresOf(g.latest).map(x => x.toLowerCase())))].sort();
+    if (gsel.dataset.list !== known.join("|")) {          // rebuild the genre menu when new genres appear
+      const keep = gsel.value;
+      gsel.innerHTML = `<option value="">All genres</option>` + known.map(x => `<option value="${esc(x)}">${esc(x.replace(/\b\w/g, c => c.toUpperCase()))}</option>`).join("");
+      gsel.value = known.includes(keep) ? keep : "";
+      gsel.dataset.list = known.join("|");
+      gsel.hidden = !known.length;
+    }
+    const genre = gsel.value;
+    const match = g => (!q || key(g.latest.game).includes(q)) && (!genre || genresOf(g.latest).some(x => x.toLowerCase() === genre));
     let list = all.filter(g => !g.old && (filter === "all" || (filter !== "o" && (filter === "v") === !!g.latest.valhalla)) && match(g));
     let old = all.filter(g => g.old && (filter === "all" || filter === "o") && match(g));
     const score = (g, f) => g.latest.valhalla && g.latest[f] != null ? g.latest[f] : -1;
@@ -421,7 +445,7 @@ footer a{color:var(--frost)}
     grid.hidden = filter === "o";
     if (filter === "o") {
     } else if (!list.length && old.length && !q && filter === "all") {
-      grid.innerHTML = `<div class="empty" style="grid-column:1/-1;padding:40px 20px"><div class="big">The hourglass awaits its first trial</div>Until then, the Old Sagas below keep the hall warm.</div>`;
+      grid.innerHTML = `<div class="empty" style="grid-column:1/-1;padding:40px 20px"><div class="big">The first ship awaits its voyage</div>Until then, the Old Sagas below keep the hall warm.</div>`;
     } else if (!list.length) {
       grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="runes">ᛗ ᛖ ᚨ ᛞ</div><div class="big">${all.length ? "No sagas match that search" : "The mead hall is quiet… for now"}</div>${all.length ? "Try another name or filter." : "The first game's trial is coming soon. Catch it live on stream."}</div>`;
     } else {
@@ -441,6 +465,7 @@ footer a{color:var(--frost)}
     b.textContent = open ? "Read more" : "Show less";
   });
   document.getElementById("q").addEventListener("input", render);
+  document.getElementById("genre").addEventListener("change", render);
   document.getElementById("sort").addEventListener("change", render);
 
   // reviews.json is the real data; reviews.js is a copy so the page also works opened straight from disk
