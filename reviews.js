@@ -823,8 +823,30 @@ window.VALHALLA_REVIEWS = {
 			"valhalla": false,
 			"video": "",
 			"vod": ""
+		},
+		{
+			"bt_score": null,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"clip": "",
+			"comment": "One More Hand was 6 minutes short of making it to Valhalla and earning a full review.",
+			"date": "2026-12-18 09:08:09",
+			"game": "One More Hand",
+			"genre": "",
+			"id": 1797602889959,
+			"link": "https://angrypickle92.itch.io/one-more-hand",
+			"note": "",
+			"overtime_seconds": 0,
+			"played_seconds": 275,
+			"requested_by": "",
+			"short_minutes": 6,
+			"start_unix": 1797602615,
+			"trial_seconds": 600,
+			"valhalla": false,
+			"video": "",
+			"vod": ""
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-18 09:01:47"
+	"updated": "2026-12-18 09:08:09"
 };
