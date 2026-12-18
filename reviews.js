@@ -784,7 +784,7 @@ window.VALHALLA_REVIEWS = {
 			"bt_score": null,
 			"chat_avg": null,
 			"chat_votes": 0,
-			"clip": "",
+			"clip": "https://www.twitch.tv/bionic_toothpick/clip/RacyHorribleCheetahPunchTrees-QL7dQnSJ--dH6n9U",
 			"comment": "The Rebellion Fists of the Fallen City was 3 minutes short of making it to Valhalla and earning a full review.",
 			"date": "2026-12-18 08:51:12",
 			"game": "The Rebellion Fists of the Fallen City",
@@ -804,5 +804,5 @@ window.VALHALLA_REVIEWS = {
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-18 08:51:12"
+	"updated": "2026-12-18 08:51:28"
 };
