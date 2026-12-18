@@ -626,10 +626,29 @@ window.VALHALLA_REVIEWS = {
 			"date": "2026-12-17 09:10:02",
 			"game": "Carry the light",
 			"id": 1797516602537,
+			"legacy": false,
 			"link": "https://atlas-house.itch.io/carry-the-light",
 			"note": "This game belongs on my steam deck! I want to see how complete it is...amazing that it has so much depth for a game jam. AI Browser Game Jam 5 https://itch.io/jam/ai-jam-5/rate/5194124",
 			"overtime_seconds": 104,
 			"played_seconds": 704,
+			"requested_by": "",
+			"short_minutes": 0,
+			"trial_seconds": 600.0,
+			"valhalla": true,
+			"vod": ""
+		},
+		{
+			"bt_score": null,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"comment": "Valheim made it to Valhalla and is worthy of a full review!",
+			"date": "2026-12-17 20:08:03",
+			"game": "Valheim",
+			"id": 1797556083080,
+			"link": "",
+			"note": "With over 600 hours in this game, that's probably enough said. It really shines in multiplayer. The first time I realized how large the maps was (I didn't know the wheel scrolled)...EYE OPENING!",
+			"overtime_seconds": 4626,
+			"played_seconds": 5226,
 			"requested_by": "",
 			"short_minutes": 0,
 			"trial_seconds": 600,
@@ -637,5 +656,5 @@ window.VALHALLA_REVIEWS = {
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-17 09:10:02"
+	"updated": "2026-12-17 20:08:03"
 };
