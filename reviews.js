@@ -871,8 +871,31 @@ window.VALHALLA_REVIEWS = {
 			"valhalla": false,
 			"video": "",
 			"vod": ""
+		},
+		{
+			"bt_score": null,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"clip": "",
+			"comment": "Shape UP! is a fine ship, but it was meant for another ocean.",
+			"date": "2026-12-19 09:01:24",
+			"game": "Shape UP!",
+			"genre": "",
+			"id": 1797688884479,
+			"link": "https://yiwanyangtang.itch.io/shape-up-morph-gym",
+			"note": "Having controller support like the PS for shapes would make this much easier to play.",
+			"ocean": true,
+			"overtime_seconds": 0,
+			"played_seconds": 174,
+			"requested_by": "",
+			"short_minutes": 8,
+			"start_unix": 1797688710,
+			"trial_seconds": 600,
+			"valhalla": false,
+			"video": "",
+			"vod": ""
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-19 08:24:13"
+	"updated": "2026-12-19 09:01:24"
 };
