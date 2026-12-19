@@ -676,7 +676,7 @@ window.VALHALLA_REVIEWS = {
 			"comment": "The Friendliest Skunk was 2 minutes short of making it to Valhalla and earning a full review.",
 			"date": "2026-12-16 10:40:15",
 			"game": "The Friendliest Skunk",
-			"genre": "",
+			"genre": "Platformer, Rhythm",
 			"id": 1797435615661,
 			"legacy": false,
 			"link": "https://yarally1.itch.io/the-friendliest-skunk",
@@ -874,5 +874,5 @@ window.VALHALLA_REVIEWS = {
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-19 08:23:49"
+	"updated": "2026-12-19 08:23:55"
 };
