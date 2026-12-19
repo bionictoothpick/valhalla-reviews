@@ -720,7 +720,7 @@
 			"comment": "SUNSET GP made it to Valhalla and is worthy of a full review!",
 			"date": "2026-12-17 08:17:09",
 			"game": "SUNSET GP",
-			"genre": "",
+			"genre": "Racing, Simulation",
 			"id": 1797513429534,
 			"legacy": false,
 			"link": "https://locomotion-games.itch.io/sunset-gp",
@@ -874,5 +874,5 @@
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-19 08:24:02"
+	"updated": "2026-12-19 08:24:07"
 }
