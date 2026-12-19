@@ -412,7 +412,7 @@ window.VALHALLA_REVIEWS = {
 			"comment": "Time Management was 4 minutes short of making it to Valhalla and earning a full review.",
 			"date": "2026-12-16 08:52:19",
 			"game": "Time Management",
-			"genre": "",
+			"genre": "Strategy",
 			"id": 1797429139840,
 			"legacy": false,
 			"link": "https://crazium.itch.io/time-management",
@@ -874,5 +874,5 @@ window.VALHALLA_REVIEWS = {
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-19 08:22:32"
+	"updated": "2026-12-19 08:22:38"
 };
