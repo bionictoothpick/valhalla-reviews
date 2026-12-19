@@ -346,7 +346,7 @@ window.VALHALLA_REVIEWS = {
 			"comment": "Picture Day made it to Valhalla and is worthy of a full review!",
 			"date": "2026-12-16 08:20:36",
 			"game": "Picture Day",
-			"genre": "",
+			"genre": "Simulation, Puzzle",
 			"id": 1797427236603,
 			"legacy": false,
 			"link": "https://benjamdev.itch.io/picture-day",
@@ -790,6 +790,7 @@ window.VALHALLA_REVIEWS = {
 			"game": "The Rebellion Fists of the Fallen City",
 			"genre": "",
 			"id": 1797601872479,
+			"legacy": false,
 			"link": "https://numchucksstudios.itch.io/therebellion",
 			"note": "",
 			"overtime_seconds": 0,
@@ -797,7 +798,7 @@ window.VALHALLA_REVIEWS = {
 			"requested_by": "",
 			"short_minutes": 3,
 			"start_unix": 1797601433,
-			"trial_seconds": 600,
+			"trial_seconds": 600.0,
 			"valhalla": false,
 			"video": "",
 			"vod": ""
@@ -812,6 +813,7 @@ window.VALHALLA_REVIEWS = {
 			"game": "El Super Loco Crazy Ninja",
 			"genre": "",
 			"id": 1797602481158,
+			"legacy": false,
 			"link": "https://shadowblade-surgebound-ninja.lovable.app/",
 			"note": "",
 			"overtime_seconds": 0,
@@ -819,7 +821,7 @@ window.VALHALLA_REVIEWS = {
 			"requested_by": "",
 			"short_minutes": 9,
 			"start_unix": 1797602399,
-			"trial_seconds": 600,
+			"trial_seconds": 600.0,
 			"valhalla": false,
 			"video": "",
 			"vod": ""
@@ -834,6 +836,7 @@ window.VALHALLA_REVIEWS = {
 			"game": "One More Hand",
 			"genre": "",
 			"id": 1797602889959,
+			"legacy": false,
 			"link": "https://angrypickle92.itch.io/one-more-hand",
 			"note": "",
 			"overtime_seconds": 0,
@@ -841,7 +844,7 @@ window.VALHALLA_REVIEWS = {
 			"requested_by": "",
 			"short_minutes": 6,
 			"start_unix": 1797602615,
-			"trial_seconds": 600,
+			"trial_seconds": 600.0,
 			"valhalla": false,
 			"video": "",
 			"vod": ""
@@ -856,6 +859,7 @@ window.VALHALLA_REVIEWS = {
 			"game": "Boat Noodles Extra Drama",
 			"genre": "",
 			"id": 1797603433497,
+			"legacy": false,
 			"link": "https://frontier115studio.itch.io/boat-noodles-extra-drama",
 			"note": "",
 			"overtime_seconds": 0,
@@ -863,12 +867,12 @@ window.VALHALLA_REVIEWS = {
 			"requested_by": "",
 			"short_minutes": 4,
 			"start_unix": 1797603062,
-			"trial_seconds": 600,
+			"trial_seconds": 600.0,
 			"valhalla": false,
 			"video": "",
 			"vod": ""
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-18 09:17:29"
+	"updated": "2026-12-19 08:22:23"
 };
