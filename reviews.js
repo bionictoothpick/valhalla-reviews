@@ -566,7 +566,7 @@ window.VALHALLA_REVIEWS = {
 			"comment": "Windup made it to Valhalla and is worthy of a full review!",
 			"date": "2026-12-16 10:20:27",
 			"game": "Windup",
-			"genre": "",
+			"genre": "Platformer",
 			"id": 1797434427510,
 			"legacy": false,
 			"link": "https://soeren-v.itch.io/jam-2026",
@@ -874,5 +874,5 @@ window.VALHALLA_REVIEWS = {
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-19 08:23:20"
+	"updated": "2026-12-19 08:23:26"
 };
