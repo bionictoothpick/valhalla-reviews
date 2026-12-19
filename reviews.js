@@ -456,7 +456,7 @@ window.VALHALLA_REVIEWS = {
 			"comment": "Crossword For Coloring Walls 12/14/26 made it to Valhalla and is worthy of a full review!",
 			"date": "2026-12-16 09:28:46",
 			"game": "Crossword For Coloring Walls 12/14/26",
-			"genre": "",
+			"genre": "Word, Puzzle",
 			"id": 1797431326737,
 			"legacy": false,
 			"link": "https://www.dictionary.com/games/crossword",
@@ -874,5 +874,5 @@ window.VALHALLA_REVIEWS = {
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-19 08:22:49"
+	"updated": "2026-12-19 08:22:59"
 };
