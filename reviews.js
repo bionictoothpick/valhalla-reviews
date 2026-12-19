@@ -765,7 +765,7 @@ window.VALHALLA_REVIEWS = {
 			"comment": "Valheim made it to Valhalla and is worthy of a full review!",
 			"date": "2026-12-17 20:08:03",
 			"game": "Valheim",
-			"genre": "",
+			"genre": "Survival",
 			"id": 1797556083080,
 			"legacy": false,
 			"link": "https://store.steampowered.com/app/892970/Valheim/",
@@ -874,5 +874,5 @@ window.VALHALLA_REVIEWS = {
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-19 08:24:07"
+	"updated": "2026-12-19 08:24:13"
 };
