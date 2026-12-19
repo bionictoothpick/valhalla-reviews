@@ -654,7 +654,7 @@ window.VALHALLA_REVIEWS = {
 			"comment": "Neon Trace was 3 minutes short of making it to Valhalla and earning a full review.",
 			"date": "2026-12-16 10:35:10",
 			"game": "Neon Trace",
-			"genre": "",
+			"genre": "Racing",
 			"id": 1797435310952,
 			"legacy": false,
 			"link": "https://soulartoys.itch.io/neon-trace",
@@ -874,5 +874,5 @@ window.VALHALLA_REVIEWS = {
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-19 08:23:44"
+	"updated": "2026-12-19 08:23:49"
 };
