@@ -500,7 +500,7 @@
 			"comment": "Count Your Clones was 2 minutes short of making it to Valhalla and earning a full review.",
 			"date": "2026-12-16 09:40:13",
 			"game": "Count Your Clones",
-			"genre": "",
+			"genre": "Adventure, Puzzle",
 			"id": 1797432013540,
 			"legacy": false,
 			"link": "https://malonov42.itch.io/count-your-clones",
@@ -874,5 +874,5 @@
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-19 08:22:59"
+	"updated": "2026-12-19 08:23:09"
 }
