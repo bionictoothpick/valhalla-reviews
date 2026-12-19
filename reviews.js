@@ -434,7 +434,7 @@ window.VALHALLA_REVIEWS = {
 			"comment": "How to Crab to Zero made it to Valhalla and is worthy of a full review!",
 			"date": "2026-12-16 09:08:52",
 			"game": "How to Crab to Zero",
-			"genre": "",
+			"genre": "Puzzle",
 			"id": 1797430132204,
 			"legacy": false,
 			"link": "https://itch.io/jam/gmtk-jam-2026/rate/4830129",
@@ -874,5 +874,5 @@ window.VALHALLA_REVIEWS = {
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-19 08:22:38"
+	"updated": "2026-12-19 08:22:49"
 };
