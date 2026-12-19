@@ -610,7 +610,7 @@ window.VALHALLA_REVIEWS = {
 			"comment": "Count the Cat was 3 minutes short of making it to Valhalla and earning a full review.",
 			"date": "2026-12-16 10:28:02",
 			"game": "Count the Cat",
-			"genre": "",
+			"genre": "Simulation",
 			"id": 1797434882890,
 			"legacy": false,
 			"link": "https://innocent-soul.itch.io/count-the-cat",
@@ -874,5 +874,5 @@ window.VALHALLA_REVIEWS = {
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-19 08:23:32"
+	"updated": "2026-12-19 08:23:38"
 };
