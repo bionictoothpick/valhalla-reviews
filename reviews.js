@@ -876,7 +876,7 @@ window.VALHALLA_REVIEWS = {
 			"bt_score": null,
 			"chat_avg": null,
 			"chat_votes": 0,
-			"clip": "",
+			"clip": "https://www.twitch.tv/bionic_toothpick/clip/BlushingColdbloodedLEDTBTacoRight-YzM_BsZSY-6Yp74M",
 			"comment": "Shape UP! is a fine ship, but it was meant for another ocean.",
 			"date": "2026-12-19 09:01:24",
 			"game": "Shape UP!",
@@ -897,5 +897,5 @@ window.VALHALLA_REVIEWS = {
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-19 09:01:24"
+	"updated": "2026-12-19 09:01:40"
 };
