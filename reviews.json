@@ -544,7 +544,7 @@
 			"comment": "Watchknight made it to Valhalla and is worthy of a full review!",
 			"date": "2026-12-16 10:07:22",
 			"game": "Watchknight",
-			"genre": "",
+			"genre": "Action",
 			"id": 1797433642338,
 			"legacy": false,
 			"link": "https://badpiggy.itch.io/watchknight",
@@ -874,5 +874,5 @@
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-19 08:23:10"
+	"updated": "2026-12-19 08:23:20"
 }
