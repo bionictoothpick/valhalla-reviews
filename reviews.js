@@ -698,7 +698,7 @@ window.VALHALLA_REVIEWS = {
 			"comment": "Sundial made it to Valhalla and is worthy of a full review!",
 			"date": "2026-12-16 10:46:52",
 			"game": "Sundial",
-			"genre": "",
+			"genre": "Puzzle",
 			"id": 1797436012406,
 			"legacy": false,
 			"link": "https://voxelith.itch.io/sundial",
@@ -874,5 +874,5 @@ window.VALHALLA_REVIEWS = {
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-19 08:23:55"
+	"updated": "2026-12-19 08:24:02"
 };
