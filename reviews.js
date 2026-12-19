@@ -522,7 +522,7 @@ window.VALHALLA_REVIEWS = {
 			"comment": "The Count is Down made it to Valhalla and is worthy of a full review!",
 			"date": "2026-12-16 09:58:32",
 			"game": "The Count is Down",
-			"genre": "",
+			"genre": "Platformer",
 			"id": 1797433112156,
 			"legacy": false,
 			"link": "https://icoso.itch.io/the-count-is-down",
@@ -874,5 +874,5 @@ window.VALHALLA_REVIEWS = {
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-19 08:23:09"
+	"updated": "2026-12-19 08:23:10"
 };
