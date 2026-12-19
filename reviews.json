@@ -588,7 +588,7 @@
 			"comment": "The Deepest Dive was 3 minutes short of making it to Valhalla and earning a full review.",
 			"date": "2026-12-16 10:24:37",
 			"game": "The Deepest Dive",
-			"genre": "",
+			"genre": "Action",
 			"id": 1797434677784,
 			"legacy": false,
 			"link": "https://zuizi.itch.io/the-deepest-dive",
@@ -874,5 +874,5 @@
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-19 08:23:26"
+	"updated": "2026-12-19 08:23:32"
 }
