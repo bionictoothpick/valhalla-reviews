@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot Commands · Bionic_Toothpick</title>
+<meta name="description" content="Every chat command for the Bionic_Toothpick stream, sorted by game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Noto+Sans+Runic&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#070b16; --night2:#0d1426;
+  --gold:#e8b94a; --gold-hi:#ffe08a; --gold-dk:#9a6a1c;
+  --bone:#efe4cc; --bone-dim:#b9ad94; --ash:#7d8597;
+  --frost:#8fd3ff; --aurora1:#3dffb0; --aurora2:#4aa8ff; --aurora3:#b56cff;
+  --all:#7fd6a8; --mod:#8fb8ff; --host:#e8b94a;
+}
+*{box-sizing:border-box}
+html{background:var(--night);scroll-behavior:smooth}
+body{margin:0;color:var(--bone);font-family:"Alegreya Sans",system-ui,sans-serif;font-size:17px;line-height:1.5;min-height:100vh;
+  background:radial-gradient(1200px 600px at 50% -10%,#1b2b52 0%,transparent 60%),linear-gradient(180deg,var(--night2) 0%,var(--night) 55%,#05070d 100%);overflow-x:hidden}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.stars{position:absolute;inset:0;background-image:
+  radial-gradient(1.2px 1.2px at 12% 18%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 33% 8%,#fff8 50%,transparent 51%),
+  radial-gradient(1.4px 1.4px at 58% 22%,#fffa 50%,transparent 51%),radial-gradient(1px 1px at 72% 12%,#fff7 50%,transparent 51%),
+  radial-gradient(1.2px 1.2px at 88% 30%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 22% 40%,#fff6 50%,transparent 51%),
+  radial-gradient(1.3px 1.3px at 94% 6%,#fffb 50%,transparent 51%),radial-gradient(1px 1px at 5% 30%,#fff7 50%,transparent 51%)}
+.aurora{position:absolute;left:-20%;right:-20%;top:-10%;height:60vh;filter:blur(48px);opacity:.36;mix-blend-mode:screen}
+.aurora i{position:absolute;border-radius:50%;display:block}
+.aurora i:nth-child(1){width:55%;height:38%;left:5%;top:12%;background:linear-gradient(100deg,transparent,var(--aurora1),transparent);animation:drift 18s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:50%;height:30%;left:40%;top:4%;background:linear-gradient(80deg,transparent,var(--aurora2),transparent);animation:drift 22s ease-in-out infinite alternate-reverse}
+.aurora i:nth-child(3){width:40%;height:26%;left:60%;top:22%;background:linear-gradient(90deg,transparent,var(--aurora3),transparent);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-6%) scaleY(1)}to{transform:translateX(8%) scaleY(1.35)}}
+@media (prefers-reduced-motion:reduce){.aurora i{animation:none}html{scroll-behavior:auto}}
+
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 22px}
+header.hero{position:relative;z-index:1;text-align:center;padding:56px 22px 8px}
+.runes{font-family:"Noto Sans Runic",serif;color:var(--gold);letter-spacing:.6em;opacity:.7;font-size:15px;user-select:none}
+.kicker{font-family:Cinzel,serif;letter-spacing:.32em;text-transform:uppercase;color:var(--frost);font-size:13px;margin:16px 0 6px}
+h1{font-family:"Cinzel Decorative",Cinzel,serif;font-weight:900;font-size:clamp(38px,6.5vw,74px);line-height:1.04;margin:0;
+  background:linear-gradient(180deg,var(--gold-hi) 0%,var(--gold) 45%,var(--gold-dk) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 #2b1806) drop-shadow(0 10px 30px #e8b94a40)}
+.tagline{max-width:620px;margin:12px auto 0;color:var(--bone-dim);font-size:19px}
+.tagline b{color:var(--bone)}
+.links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0 0}
+.links a{font-family:Cinzel,serif;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--bone);text-decoration:none;
+  padding:8px 14px;border-radius:999px;border:1px solid #4b3420;background:#1a1410cc}
+.links a:hover{border-color:var(--gold);color:var(--gold-hi)}
+
+/* controls */
+.bar{position:sticky;top:0;z-index:5;margin:30px -22px 0;padding:12px 22px;background:linear-gradient(180deg,#070b16f2,#070b16d9);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff12}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:#120d0a;border:1px solid #4b3420;border-radius:10px;padding:8px 12px}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--bone);font:inherit;font-size:16px}
+.search input::placeholder{color:var(--ash)}
+.who{display:flex;gap:6px}
+.who button{font-family:Cinzel,serif;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
+  padding:8px 12px;border-radius:999px;border:1px solid #33415f;background:#141b2c;color:var(--bone-dim)}
+.who button[aria-pressed=true]{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#2a1704;border-color:var(--gold)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}
+.cats a{flex:none;font-size:14px;color:var(--bone-dim);text-decoration:none;padding:4px 11px;border-radius:999px;background:#ffffff0a;border:1px solid #ffffff14;white-space:nowrap}
+.cats a:hover{color:var(--gold-hi);border-color:var(--gold-dk)}
+
+/* sections */
+section.cat{margin:30px 0;scroll-margin-top:130px}
+.cat-head{display:flex;align-items:baseline;gap:12px;margin:0 0 4px}
+.cat-head h2{font-family:Cinzel,serif;font-weight:700;font-size:26px;margin:0;color:var(--gold-hi)}
+.cat-head .icon{font-size:24px}
+.cat-intro{color:var(--bone-dim);margin:0 0 12px;max-width:760px}
+.panel{background:linear-gradient(180deg,#1a1410 0%,#120d0a 100%);border:1px solid #4b3420;border-radius:14px;box-shadow:inset 0 1px 0 #ffffff10,0 12px 28px #0008;overflow:hidden}
+.cmd{display:grid;grid-template-columns:minmax(200px,300px) 70px 1fr;gap:14px;align-items:start;padding:12px 18px;border-top:1px solid #ffffff0d}
+.cmd:first-child{border-top:0}
+.cmd code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;color:var(--bone);background:#00000040;border:1px solid #ffffff14;border-radius:6px;padding:3px 7px;
+  display:inline-block;cursor:pointer;word-break:break-word;transition:border-color .15s,color .15s}
+.cmd code:hover{border-color:var(--gold);color:var(--gold-hi)}
+.cmd code.copied{border-color:var(--all);color:var(--all)}
+.cmd .names{display:flex;flex-wrap:wrap;gap:6px}
+.tag{justify-self:start;font-family:Cinzel,serif;font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;border-radius:999px;margin-top:3px}
+.tag.all{background:#173327;color:var(--all);border:1px solid #2c5e47}
+.tag.mod{background:#182540;color:var(--mod);border:1px solid #2e4677}
+.tag.host{background:#33260f;color:var(--host);border:1px solid #6b4e1b}
+.cmd .what{color:var(--bone-dim)}
+.cmd .what em{color:var(--bone);font-style:normal}
+.note{color:var(--ash);font-size:15px;margin:10px 4px 0}
+.empty{text-align:center;color:var(--bone-dim);padding:60px 0;font-size:19px}
+.hint{color:var(--ash);font-size:14px;text-align:center;margin:12px 0 0}
+
+footer{position:relative;z-index:1;text-align:center;color:var(--ash);padding:40px 22px 50px;font-size:15px}
+footer a{color:var(--frost)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;z-index:9;
+  background:#173327;color:var(--all);border:1px solid #2c5e47;padding:8px 16px;border-radius:999px;font-weight:700;transition:.2s}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:720px){
+  .cmd{grid-template-columns:1fr auto;gap:6px 10px;padding:12px 14px}
+  .cmd .names{grid-column:1}
+  .cmd .tag{grid-column:2;grid-row:1}
+  .cmd .what{grid-column:1/-1}
+  .who button{padding:7px 9px;font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="stars"></div><div class="aurora"><i></i><i></i><i></i></div></div>
+
+<header class="hero">
+  <div class="runes" aria-hidden="true">ᚱᚢᚾᛖᛋ ᛟᚠ ᚲᚺᚨᛏ</div>
+  <div class="kicker">Bionic_Toothpick's Tavern</div>
+  <h1>Bot Commands</h1>
+  <p class="tagline">Everything you can type in chat, sorted by game. <b>Click any command to copy it.</b></p>
+  <div class="links">
+    <a href="./">⚔ Hall of Valhalla</a>
+    <a href="https://www.twitch.tv/bionic_toothpick" target="_blank" rel="noopener">▶ Watch live</a>
+    <a href="https://discord.gg/mVWt4aGnb" target="_blank" rel="noopener">◆ Discord</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="bar">
+    <div class="row">
+      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#efe4cc" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" placeholder="Search commands…" aria-label="Search commands"></label>
+      <div class="who" role="group" aria-label="Who can use it">
+        <button data-w="any" aria-pressed="true">All</button>
+        <button data-w="all" aria-pressed="false">Viewers</button>
+        <button data-w="mod" aria-pressed="false">Mods</button>
+        <button data-w="host" aria-pressed="false">BT</button>
+      </div>
+    </div>
+    <nav class="cats" id="cats" aria-label="Categories"></nav>
+  </div>
+  <p class="hint"><span class="tag all">Anyone</span> anyone in chat &nbsp;·&nbsp; <span class="tag mod">Mods</span> mods and BT &nbsp;·&nbsp; <span class="tag host">BT</span> BT only &nbsp;·&nbsp; Commands aren't case-sensitive</p>
+  <div id="list"></div>
+</main>
+
+<footer>
+  Type <b>!commands</b> in chat for the short list. &nbsp;·&nbsp; <a href="./">The Hall of Valhalla</a> &nbsp;·&nbsp; <a href="https://www.twitch.tv/bionic_toothpick" target="_blank" rel="noopener">twitch.tv/bionic_toothpick</a>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// who: all = anyone in chat, mod = mods and BT, host = BT only
+const CATS = [
+  {id:"reviews", icon:"⚔", name:"Game Reviews", intro:"Every game sets sail on a ten-minute voyage to Valhalla. Make it the whole way and it earns a full review. End early and it sinks.", cmds:[
+    [["!review"],"all","What's on trial right now"],
+    [["!rate 1-10"],"all","Vote on the game being reviewed. Your latest vote counts, and votes are kept only if it reaches Valhalla"],
+    [["!link","!gamelink"],"all","The link to the game being played"],
+    [["!reviewed <game>"],"all","How a game did, Old Sagas included. Typos are fine"],
+    [["!lastreview"],"all","The most recent trial"],
+    [["!topgames"],"all","The top 5 games by BT's score"],
+    [["!reviews"],"all","Trial totals and the link to the Hall of Valhalla"],
+    [["!review start <game> [link]"],"host","Sets sail on a 10-minute trial"],
+    [["!review pause","!review resume"],"host","Pauses the voyage. Paused time doesn't count"],
+    [["!review score <1-10>"],"host","BT's score. Kept only if the game reaches Valhalla"],
+    [["!review note <text>"],"host","BT's one-line verdict"],
+    [["!review genre <genre>"],"host","Tags the game's genre, e.g. Puzzle, Platformer"],
+    [["!review link <url>","!review video <url>","!review clip <url>"],"host","The game's page, the full review video, or a clip"],
+    [["!review end [score] [note]"],"host","Ends and saves the review. Before Valhalla, a note means it sails for <em>another ocean</em> instead of falling short"],
+    [["!review cancel"],"host","Throws the review away"],
+    [["!review delete <game>"],"host","Removes a saved review from the page. You confirm with <em>!review delete confirm</em>"],
+    [["!fix <game> <what> <value>"],"host","Fixes a saved review: video, link, clip, score, note or genre"],
+  ]},
+  {id:"requests", icon:"📜", name:"Review Requests", intro:"Want BT to try a game? The queue holds 5 games, and each viewer can have one request waiting.", cmds:[
+    [["!request <game> [link]"],"all","Adds a game to the queue. The bot tells you if it's full"],
+    [["!queue"],"all","Lists the waiting games and who asked"],
+    [["!queue remove <n>"],"mod","Removes request number n"],
+    [["!queue clear"],"mod","Empties the queue"],
+    [["!review next"],"host","Starts the first game in the queue and credits who asked"],
+  ]},
+  {id:"fishing", icon:"🎣", name:"Tavern Fishing", intro:"The pond runs at the bottom of the screen alongside everything else.", cmds:[
+    [["!fish"],"all","Casts a line"],
+    [["!set","!setthehook"],"all","Reels in a bite"],
+    [["!bait"],"all","Checks your bait"],
+    [["!bucket"],"all","Your catches, points and biggest fish"],
+    [["!fishdex"],"all","How many species you've caught"],
+    [["!biggest"],"all","The top 5 anglers by points"],
+    [["!showtank"],"all","Puts your tank on screen (there's a cooldown and a line)"],
+    [["!fisher"],"all","This month's Fisher of the Month race"],
+    [["!helpfish"],"all","Fishing help in chat"],
+    [["!fishstart","!fishstop"],"host","Opens or closes the pond"],
+    [["!showtank <name>"],"host","Shows a viewer's tank right away"],
+    [["!skiptank","!clearqueue"],"host","Ends the current tank or clears the tank line"],
+    [["!baitall"],"host","Gives everyone who has fished +1 bait"],
+    [["!aquarium","!lake","!dock"],"host","Full-screen aquarium, full-screen lake, or back to the bottom strip"],
+  ]},
+  {id:"golf", icon:"⛳", name:"Tavern Golf", intro:"Aim like the hour hand on a clock: 12 is up, 3 is right, 6 is down, 9 is left. 945, 0945 and 9:45 all work. Power is 0 to 100.", cmds:[
+    [["!join"],"all","Joins the round"],
+    [["!hit <time> <power>"],"all","Takes a shot, e.g. <em>!hit 945 50</em>"],
+    [["!ball"],"all","Where your ball is"],
+    [["!score"],"all","Your strokes on this hole"],
+    [["!helpgolf"],"all","Golf help in chat"],
+    [["!golf","!startgolf"],"host","Starts golf on a random hole"],
+    [["!golf <n>"],"host","Starts golf on saved hole n"],
+    [["!skip"],"host","Throws this hole away and rolls a new one"],
+    [["!savehole <n>","!showhole <n>","!holes"],"host","Saves, previews or lists the saved holes (up to 18)"],
+    [["!golfboard"],"host","Shows the all-time golf boards"],
+  ]},
+  {id:"plank", icon:"🏴‍☠️", name:"Walk the Plank", intro:"A shared word game. Eight wrong guesses and the pirate takes the plunge.", cmds:[
+    [["!guess <letter>"],"all","Guesses a letter"],
+    [["!word <word>"],"all","Guesses the whole word"],
+    [["!plankboard"],"all","Shows the leaderboard for a few seconds"],
+    [["!plankstart"],"mod","Starts a game"],
+    [["!plankclose"],"mod","Closes the end-of-game leaderboard"],
+  ]},
+  {id:"rebus", icon:"🧩", name:"Rebus", intro:"Answer a card and it dissolves to show part of the puzzle. Solve the whole rebus to win.", cmds:[
+    [["!guess <answer>"],"all","Answers a card"],
+    [["!answer <answer>","!solve"],"all","Guesses the whole rebus"],
+    [["!rebusboard"],"all","Shows the leaderboard for a few seconds"],
+    [["!rebus","!rebus <cards>","!rebus <cards> <theme>"],"mod","Starts a puzzle, e.g. <em>!rebus 9 quotes</em>"],
+    [["!rebus themes"],"mod","Lists the themes"],
+    [["!skip"],"mod","Deals a new puzzle with the same settings"],
+    [["!rebusclose"],"mod","Hides the leaderboard"],
+    [["!boards","!boardsoff"],"mod","Rotates the Plank and Rebus leaderboards, or stops it"],
+  ]},
+  {id:"tag", icon:"🏃", name:"Tag", cmds:[
+    [["!join"],"all","Joins the round"],
+    [["!up","!down","!left","!right"],"all","Steers your player"],
+    [["!stop"],"all","Stops your player"],
+    [["!boost"],"all","A burst of speed"],
+    [["!tag"],"host","Starts Tag"],
+  ]},
+  {id:"games", icon:"🎲", name:"Running the Games", intro:"One main game runs at a time. Fishing runs alongside them.", cmds:[
+    [["!gameover"],"mod","Ends whatever game is running"],
+  ]},
+  {id:"timer", icon:"⏳", name:"Hourglass Timer", cmds:[
+    [["!time","!timer"],"all","How much time is left"],
+    [["!time 5:00 [label]"],"mod","Starts a timer. 5, 90s, 1h30m and 1:30:00 all work"],
+    [["!time +2m","!time -30s"],"mod","Adds or takes away time"],
+    [["!time pause","!time resume"],"mod","Pauses and continues it"],
+    [["!time stop","!timestop"],"mod","Cancels it"],
+    [["!time hide","!time show"],"mod","Takes it off screen while it keeps running"],
+  ]},
+  {id:"chat", icon:"🍺", name:"Tavern Chat", cmds:[
+    [["!bt <question>"],"all","Ask BT's bot anything"],
+    [["!cwhelp <length> <letters> <clue>","!cw"],"all","Crossword help: <em>!cwhelp 5 h***e measured in hands</em>, with * for blanks"],
+    [["!cw more","!cwmore"],"all","The next batch of crossword matches"],
+    [["!intro","!intro <sound>","!intro off"],"all","Lists walk-up songs, or picks or turns off yours"],
+    [["!chips"],"all","Your chip count"],
+    [["!stats"],"all","Your chips and Tag record"],
+    [["!favorite <song/game/system/color> <text>"],"all","Saves one of your favorites"],
+    [["!playing"],"all","What BT is playing"],
+    [["!discord"],"all","The Discord invite"],
+    [["!commands","!help"],"all","The short command list in chat"],
+    [["!playing <game>","!playing off"],"host","Puts a game on the wooden sign, or takes it down"],
+    [["!bttts"],"host","Turns the bot's voice on or off"],
+    [["!intro <name> <sound>"],"host","Sets a viewer's walk-up song"],
+    [["!welcome"],"host","Turns welcome messages on or off"],
+    [["!addchips <name> <amount>"],"host","Gives chips (all for everyone)"],
+    [["!hide","!show"],"host","Hides or shows the overlay's chat box"],
+  ]},
+];
+
+const list = document.getElementById("list"), q = document.getElementById("q");
+let who = "any";
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TAG = {all:"Anyone", mod:"Mods", host:"BT"};
+const strip = s => s.replace(/<[^>]+>/g, "");
+
+function render(){
+  const term = q.value.trim().toLowerCase().replace(/^!/, "");
+  let html = "", nav = "", shown = 0;
+  for (const c of CATS){
+    const rows = c.cmds.filter(([names, w, what]) =>
+      (who === "any" || w === who) &&
+      (!term || names.join(" ").toLowerCase().includes(term) || strip(what).toLowerCase().includes(term) || c.name.toLowerCase().includes(term)));
+    if (!rows.length) continue;
+    shown += rows.length;
+    nav += `<a href="#${c.id}">${c.icon} ${c.name}</a>`;
+    html += `<section class="cat" id="${c.id}">
+      <div class="cat-head"><span class="icon" aria-hidden="true">${c.icon}</span><h2>${c.name}</h2></div>
+      ${c.intro ? `<p class="cat-intro">${c.intro}</p>` : ""}
+      <div class="panel">${rows.map(([names, w, what]) => `<div class="cmd">
+        <div class="names">${names.map(n => `<code tabindex="0" title="Click to copy">${esc(n)}</code>`).join("")}</div>
+        <span class="tag ${w}">${TAG[w]}</span>
+        <div class="what">${what}</div></div>`).join("")}</div>
+    </section>`;
+  }
+  list.innerHTML = shown ? html : `<p class="empty">No commands match that.</p>`;
+  document.getElementById("cats").innerHTML = nav;
+}
+
+document.querySelectorAll(".who button").forEach(b => b.addEventListener("click", () => {
+  who = b.dataset.w;
+  document.querySelectorAll(".who button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+}));
+q.addEventListener("input", render);
+
+const toast = document.getElementById("toast"); let tt;
+function copy(el){
+  const text = el.textContent.replace(/\s*<[^>]*>.*$/, "").trim();   // copy up to the first <placeholder>
+  const done = () => { el.classList.add("copied"); toast.textContent = "Copied " + text; toast.classList.add("on");
+    clearTimeout(tt); tt = setTimeout(() => { toast.classList.remove("on"); el.classList.remove("copied"); }, 1400); };
+  try { navigator.clipboard.writeText(text).then(done, done); } catch (e) { done(); }
+}
+list.addEventListener("click", e => { const c = e.target.closest("code"); if (c) copy(c); });
+list.addEventListener("keydown", e => { const c = e.target.closest("code"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); copy(c); } });
+render();
+</script>
+</body>
+</html>
