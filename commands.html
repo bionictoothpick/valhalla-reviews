@@ -166,6 +166,7 @@ const CATS = [
   ]},
   {id:"requests", icon:"📜", name:"Review Requests", intro:"Want BT to try a game? The queue holds 5 games, and each viewer can have one request waiting.", cmds:[
     [["!request <game> [link]"],"all","Adds a game to the queue. The bot tells you if it's full. You can also use the Request a game button"],
+    [["!shot [name]","!screenshot"],"mod","Saves a full-size screenshot of the stream, any time"],
     [["!queue check"],"mod","Reads the website's request form right away (it's read every 3 minutes anyway)"],
     [["!queue"],"all","Lists the waiting games and who asked"],
     [["!queue remove <n>"],"mod","Removes request number n"],

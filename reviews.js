@@ -888,7 +888,7 @@ window.VALHALLA_REVIEWS = {
 			"game": "Valheim",
 			"genre": "Survival",
 			"id": 1797556083080,
-			"image": "",
+			"image": "cards/valheim-1798034500.jpg",
 			"legacy": false,
 			"link": "https://store.steampowered.com/app/892970/Valheim/",
 			"note": "With over 600 hours in this game, that's probably enough said. It really shines in multiplayer. The first time I realized how large the maps was (I didn't know the wheel scrolled)...EYE OPENING!",
@@ -896,7 +896,7 @@ window.VALHALLA_REVIEWS = {
 			"played_seconds": 5226,
 			"requested_by": "",
 			"short_minutes": 0,
-			"start_unix": 0,
+			"start_unix": 1798034500,
 			"trial_seconds": 600.0,
 			"valhalla": true,
 			"video": "",
@@ -1325,5 +1325,5 @@ window.VALHALLA_REVIEWS = {
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-23 07:30:03"
+	"updated": "2026-12-23 09:01:41"
 };
