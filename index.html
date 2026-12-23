@@ -184,6 +184,8 @@ details li.ok{color:var(--gold-hi)}
 .play{margin-right:6px}
 .play.clipb{border-color:#9146ff99;color:#e3d4ff;background:#9146ff22}
 .play.clipb:hover{background:#9146ff44;border-color:#9146ff}
+.play.saga{border-color:#c9a25a99;color:#f3e2b8;background:#c9a25a22}
+.play.saga:hover{background:#c9a25a44;border-color:#e8b94a}
 .req b{font-weight:500}
 .play.vod{border-color:#5ff3ff66;color:#d8f6ff;background:#5ff3ff14}
 .play.vod:hover{background:#9146ff44;border-color:#9146ff}
@@ -253,6 +255,7 @@ footer a{color:var(--frost)}
   const trialOf = r => Number(r.trial_seconds) || 300;   // early reviews were 5-minute trials
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   let data = {reviews: []}, filter = "all";
+  const stories = {};   // review id -> its saga page
 
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const key = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -322,7 +325,11 @@ footer a{color:var(--frost)}
     // the newest try that has them: the clip of the big moment, and the whole review (your video first, else the Twitch broadcast)
     const newest = f => { for (let i = tries.length - 1; i >= 0; i--) { const u = safe(f(tries[i])); if (u) return u; } return ""; };
     const clip = newest(t => t.clip), full = newest(t => t.video || t.vod);
+    // a storybook saga made in ShortsStudio for one of the tries (stories/stories.json)
+    let saga = "";
+    for (let i = tries.length - 1; i >= 0 && !saga; i--) saga = stories[String(tries[i].id)] || "";
     const extra = (clip ? `<a class="play clipb" href="${esc(clip)}" target="_blank" rel="noopener">▶ Watch the moment ↗</a>` : "")
+                + (saga ? `<a class="play saga" href="${esc(saga)}">📖 Read the saga</a>` : "")
                 + (full ? `<a class="play vod" href="${esc(full)}" target="_blank" rel="noopener">◉ Watch the full review ↗</a>` : "");
     return {btn: btn + extra, title};
   }
@@ -475,10 +482,16 @@ footer a{color:var(--frost)}
   document.getElementById("sort").addEventListener("change", render);
 
   // reviews.json is the real data; reviews.js is a copy so the page also works opened straight from disk
+  const sagas = fetch("stories/stories.json?ts=" + Date.now(), {cache: "no-store"})
+    .then(r => r.ok ? r.json() : {}).catch(() => ({}))
+    .then(d => {
+      for (const s of (d && Array.isArray(d.stories)) ? d.stories : [])
+        if (/^stories\/[a-z0-9-]+\/$/.test(String(s.path))) stories[String(s.review_id)] = s.path;
+    });
   fetch("reviews.json?ts=" + Date.now(), {cache: "no-store"})
     .then(r => r.ok ? r.json() : Promise.reject())
     .catch(() => window.VALHALLA_REVIEWS || {reviews: []})
-    .then(d => { data = d && Array.isArray(d.reviews) ? d : {reviews: []}; render(); });
+    .then(d => sagas.then(() => { data = d && Array.isArray(d.reviews) ? d : {reviews: []}; render(); }));
 })();
 </script>
 </body>
