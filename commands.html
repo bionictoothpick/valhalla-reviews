@@ -111,6 +111,7 @@ footer a{color:var(--frost)}
   <p class="tagline">Everything you can type in chat, sorted by game. <b>Click any command to copy it.</b></p>
   <div class="links">
     <a href="./">⚔ Hall of Valhalla</a>
+    <a id="ask-link" href="#" target="_blank" rel="noopener" hidden>📜 Request a game</a>
     <a href="https://www.twitch.tv/bionic_toothpick" target="_blank" rel="noopener">▶ Watch live</a>
     <a href="https://discord.gg/mVWt4aGnb" target="_blank" rel="noopener">◆ Discord</a>
   </div>
@@ -150,19 +151,22 @@ const CATS = [
     [["!lastreview"],"all","The most recent trial"],
     [["!topgames"],"all","The top 5 games by BT's score"],
     [["!reviews"],"all","Trial totals and the link to the Hall of Valhalla"],
-    [["!review start <game> [link]"],"host","Sets sail on a 10-minute trial"],
+    [["!review start <game> [link]"],"host","Sets sail on the 10-minute voyage to Valhalla"],
     [["!review pause","!review resume"],"host","Pauses the voyage. Paused time doesn't count"],
     [["!review score <1-10>"],"host","BT's score. Kept only if the game reaches Valhalla"],
     [["!review note <text>"],"host","BT's one-line verdict"],
     [["!review genre <genre>"],"host","Tags the game's genre, e.g. Puzzle, Platformer"],
     [["!review link <url>","!review video <url>","!review clip <url>"],"host","The game's page, the full review video, or a clip"],
+    [["!review image"],"host","Takes the card picture again now (it's taken by itself 3 minutes in)"],
     [["!review end [score] [note]"],"host","Ends and saves the review. Before Valhalla, a note means it sails for <em>another ocean</em> instead of falling short"],
     [["!review cancel"],"host","Throws the review away"],
     [["!review delete <game>"],"host","Removes a saved review from the page. You confirm with <em>!review delete confirm</em>"],
-    [["!fix <game> <what> <value>"],"host","Fixes a saved review: video, link, clip, score, note or genre"],
+    [["!fix <game> <what> <value>"],"host","Fixes a saved review: video, link, clip, score, note, genre or image"],
+    [["!fix <game> image","!fix <game> image <link>","!fix <game> image none"],"host","The game's card picture: from OBS right now, from a picture on the web, or removed"],
   ]},
   {id:"requests", icon:"📜", name:"Review Requests", intro:"Want BT to try a game? The queue holds 5 games, and each viewer can have one request waiting.", cmds:[
-    [["!request <game> [link]"],"all","Adds a game to the queue. The bot tells you if it's full"],
+    [["!request <game> [link]"],"all","Adds a game to the queue. The bot tells you if it's full. You can also use the Request a game button"],
+    [["!queue check"],"mod","Reads the Hall's request form right away (it's read every 3 minutes anyway)"],
     [["!queue"],"all","Lists the waiting games and who asked"],
     [["!queue remove <n>"],"mod","Removes request number n"],
     [["!queue clear"],"mod","Empties the queue"],
@@ -297,6 +301,13 @@ function copy(el){
 list.addEventListener("click", e => { const c = e.target.closest("code"); if (c) copy(c); });
 list.addEventListener("keydown", e => { const c = e.target.closest("code"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); copy(c); } });
 render();
+</script>
+<script>
+fetch("reviews.json?ts=" + Date.now(), {cache: "no-store"}).then(r => r.ok ? r.json() : Promise.reject())
+  .catch(() => window.VALHALLA_REVIEWS || {}).then(d => {
+    const form = String((d && d.request_form) || "");
+    if (/^https:\/\/(forms\.gle|docs\.google\.com\/forms)\//.test(form)) { const a = document.getElementById("ask-link"); a.href = form; a.hidden = false; }
+  });
 </script>
 </body>
 </html>
