@@ -110,7 +110,7 @@ footer a{color:var(--frost)}
   <h1>Bot Commands</h1>
   <p class="tagline">Everything you can type in chat, sorted by game. <b>Click any command to copy it.</b></p>
   <div class="links">
-    <a href="./">⚔ Hall of Valhalla</a>
+    <a href="./">⚔ Voyage to Valhalla</a>
     <a id="ask-link" href="#" target="_blank" rel="noopener" hidden>📜 Request a game</a>
     <a href="https://www.twitch.tv/bionic_toothpick" target="_blank" rel="noopener">▶ Watch live</a>
     <a href="https://discord.gg/mVWt4aGnb" target="_blank" rel="noopener">◆ Discord</a>
@@ -136,7 +136,7 @@ footer a{color:var(--frost)}
 </main>
 
 <footer>
-  Type <b>!commands</b> in chat for the short list. &nbsp;·&nbsp; <a href="./">The Hall of Valhalla</a> &nbsp;·&nbsp; <a href="https://www.twitch.tv/bionic_toothpick" target="_blank" rel="noopener">twitch.tv/bionic_toothpick</a>
+  Type <b>!commands</b> in chat for the short list. &nbsp;·&nbsp; <a href="./">Voyage to Valhalla</a> &nbsp;·&nbsp; <a href="https://www.twitch.tv/bionic_toothpick" target="_blank" rel="noopener">twitch.tv/bionic_toothpick</a>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -150,7 +150,7 @@ const CATS = [
     [["!reviewed <game>"],"all","How a game did, Old Sagas included. Typos are fine"],
     [["!lastreview"],"all","The most recent trial"],
     [["!topgames"],"all","The top 5 games by BT's score"],
-    [["!reviews"],"all","Trial totals and the link to the Hall of Valhalla"],
+    [["!reviews"],"all","Trial totals and the link to Voyage to Valhalla"],
     [["!review start <game> [link]"],"host","Sets sail on the 10-minute voyage to Valhalla"],
     [["!review pause","!review resume"],"host","Pauses the voyage. Paused time doesn't count"],
     [["!review score <1-10>"],"host","BT's score. Kept only if the game reaches Valhalla"],
@@ -166,7 +166,7 @@ const CATS = [
   ]},
   {id:"requests", icon:"📜", name:"Review Requests", intro:"Want BT to try a game? The queue holds 5 games, and each viewer can have one request waiting.", cmds:[
     [["!request <game> [link]"],"all","Adds a game to the queue. The bot tells you if it's full. You can also use the Request a game button"],
-    [["!queue check"],"mod","Reads the Hall's request form right away (it's read every 3 minutes anyway)"],
+    [["!queue check"],"mod","Reads the website's request form right away (it's read every 3 minutes anyway)"],
     [["!queue"],"all","Lists the waiting games and who asked"],
     [["!queue remove <n>"],"mod","Removes request number n"],
     [["!queue clear"],"mod","Empties the queue"],
