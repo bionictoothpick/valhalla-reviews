@@ -1224,7 +1224,7 @@
 			"bt_score": null,
 			"chat_avg": null,
 			"chat_votes": 0,
-			"clip": "",
+			"clip": "https://www.twitch.tv/bionic_toothpick/clip/NaiveGrossDonkeyTTours-geVwog9P4n37euQU",
 			"comment": "Neon Descent was 1 minute short of making it to Valhalla and earning a full review.",
 			"date": "2026-12-22 19:09:21",
 			"end_unix": 1797984561,
@@ -1249,5 +1249,5 @@
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-22 19:09:21"
+	"updated": "2026-12-22 19:09:36"
 }
