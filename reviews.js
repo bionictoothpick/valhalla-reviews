@@ -27,6 +27,9 @@ window.VALHALLA_REVIEWS = {
 			"valhalla": false,
 			"video": "",
 			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1,
 			"year": 1982
 		},
 		{
@@ -55,6 +58,9 @@ window.VALHALLA_REVIEWS = {
 			"valhalla": false,
 			"video": "",
 			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1,
 			"year": 1982
 		},
 		{
@@ -84,6 +90,9 @@ window.VALHALLA_REVIEWS = {
 			"valhalla": false,
 			"video": "",
 			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1,
 			"year": 2016
 		},
 		{
@@ -112,6 +121,9 @@ window.VALHALLA_REVIEWS = {
 			"valhalla": false,
 			"video": "",
 			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1,
 			"year": 2011
 		},
 		{
@@ -140,6 +152,9 @@ window.VALHALLA_REVIEWS = {
 			"valhalla": false,
 			"video": "",
 			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1,
 			"year": 1982
 		},
 		{
@@ -168,6 +183,9 @@ window.VALHALLA_REVIEWS = {
 			"valhalla": false,
 			"video": "",
 			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1,
 			"year": 2017
 		},
 		{
@@ -196,6 +214,9 @@ window.VALHALLA_REVIEWS = {
 			"valhalla": false,
 			"video": "",
 			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1,
 			"year": 2021
 		},
 		{
@@ -225,6 +246,9 @@ window.VALHALLA_REVIEWS = {
 			"valhalla": false,
 			"video": "",
 			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1,
 			"warning": "This game contains spider imagery that may be disturbing to arachnophobes. The giant spider encounter occurs early in the game and is quite prominent.",
 			"year": 2010
 		},
@@ -268,7 +292,10 @@ window.VALHALLA_REVIEWS = {
 			"start_unix": 0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": null,
@@ -314,7 +341,10 @@ window.VALHALLA_REVIEWS = {
 			"start_unix": 0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": null,
@@ -336,7 +366,10 @@ window.VALHALLA_REVIEWS = {
 			"start_unix": 0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": 8.0,
@@ -358,7 +391,10 @@ window.VALHALLA_REVIEWS = {
 			"start_unix": 0,
 			"valhalla": true,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": 7.0,
@@ -380,7 +416,10 @@ window.VALHALLA_REVIEWS = {
 			"start_unix": 0,
 			"valhalla": true,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": 8.0,
@@ -402,7 +441,10 @@ window.VALHALLA_REVIEWS = {
 			"start_unix": 0,
 			"valhalla": true,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": null,
@@ -424,7 +466,10 @@ window.VALHALLA_REVIEWS = {
 			"start_unix": 0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": 5.0,
@@ -446,7 +491,10 @@ window.VALHALLA_REVIEWS = {
 			"start_unix": 0,
 			"valhalla": true,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": 1.0,
@@ -468,7 +516,10 @@ window.VALHALLA_REVIEWS = {
 			"start_unix": 0,
 			"valhalla": true,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": null,
@@ -490,7 +541,10 @@ window.VALHALLA_REVIEWS = {
 			"start_unix": 0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": null,
@@ -512,7 +566,10 @@ window.VALHALLA_REVIEWS = {
 			"start_unix": 0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": 9.0,
@@ -534,7 +591,10 @@ window.VALHALLA_REVIEWS = {
 			"start_unix": 0,
 			"valhalla": true,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": 7.1,
@@ -556,7 +616,10 @@ window.VALHALLA_REVIEWS = {
 			"start_unix": 0,
 			"valhalla": true,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": 9.0,
@@ -578,7 +641,10 @@ window.VALHALLA_REVIEWS = {
 			"start_unix": 0,
 			"valhalla": true,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": null,
@@ -600,7 +666,10 @@ window.VALHALLA_REVIEWS = {
 			"start_unix": 0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": null,
@@ -622,7 +691,10 @@ window.VALHALLA_REVIEWS = {
 			"start_unix": 0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": null,
@@ -644,7 +716,10 @@ window.VALHALLA_REVIEWS = {
 			"start_unix": 0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": null,
@@ -666,7 +741,10 @@ window.VALHALLA_REVIEWS = {
 			"start_unix": 0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": null,
@@ -688,7 +766,10 @@ window.VALHALLA_REVIEWS = {
 			"start_unix": 0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": 7.0,
@@ -710,7 +791,10 @@ window.VALHALLA_REVIEWS = {
 			"start_unix": 0,
 			"valhalla": true,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": 7.0,
@@ -732,7 +816,10 @@ window.VALHALLA_REVIEWS = {
 			"start_unix": 0,
 			"valhalla": true,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": 8.0,
@@ -755,7 +842,10 @@ window.VALHALLA_REVIEWS = {
 			"trial_seconds": 600.0,
 			"valhalla": true,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": 10.0,
@@ -778,7 +868,10 @@ window.VALHALLA_REVIEWS = {
 			"trial_seconds": 600.0,
 			"valhalla": true,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": null,
@@ -801,7 +894,10 @@ window.VALHALLA_REVIEWS = {
 			"trial_seconds": 600.0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": null,
@@ -824,7 +920,10 @@ window.VALHALLA_REVIEWS = {
 			"trial_seconds": 600.0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": null,
@@ -847,7 +946,10 @@ window.VALHALLA_REVIEWS = {
 			"trial_seconds": 600.0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": null,
@@ -870,7 +972,10 @@ window.VALHALLA_REVIEWS = {
 			"trial_seconds": 600.0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": null,
@@ -894,7 +999,10 @@ window.VALHALLA_REVIEWS = {
 			"trial_seconds": 600.0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": 7.0,
@@ -906,6 +1014,7 @@ window.VALHALLA_REVIEWS = {
 			"game": "The moon Goes Sideways",
 			"genre": "3d Platformer",
 			"id": 1797891204865,
+			"legacy": false,
 			"link": "https://cheliosmarco.itch.io/the-moon-goes-sideaway",
 			"note": "The game highlights include clever play on words, and interesting game mechanics along with music you don't want to turn off. The one issue is camera angles. I only got 12 of 40 lanterns open.",
 			"ocean": false,
@@ -914,10 +1023,13 @@ window.VALHALLA_REVIEWS = {
 			"requested_by": "",
 			"short_minutes": 0,
 			"start_unix": 1797889594,
-			"trial_seconds": 600,
+			"trial_seconds": 600.0,
 			"valhalla": true,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": null,
@@ -929,6 +1041,7 @@ window.VALHALLA_REVIEWS = {
 			"game": "Torched!",
 			"genre": "cooking",
 			"id": 1797891990182,
+			"legacy": false,
 			"link": "https://erathul.itch.io/torched",
 			"note": "The game has great voice acting and matching sounds to go with it.",
 			"ocean": true,
@@ -937,10 +1050,13 @@ window.VALHALLA_REVIEWS = {
 			"requested_by": "",
 			"short_minutes": 3,
 			"start_unix": 1797891511,
-			"trial_seconds": 600,
+			"trial_seconds": 600.0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": null,
@@ -952,6 +1068,7 @@ window.VALHALLA_REVIEWS = {
 			"game": "Zigzag Dungeon",
 			"genre": "comic rpg",
 			"id": 1797892546423,
+			"legacy": false,
 			"link": "https://chipibaka.itch.io/zigzag-dungeon",
 			"note": "",
 			"ocean": false,
@@ -960,10 +1077,13 @@ window.VALHALLA_REVIEWS = {
 			"requested_by": "",
 			"short_minutes": 5,
 			"start_unix": 1797892220,
-			"trial_seconds": 600,
+			"trial_seconds": 600.0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": null,
@@ -975,6 +1095,7 @@ window.VALHALLA_REVIEWS = {
 			"game": "CATROOMS",
 			"genre": "",
 			"id": 1797893258934,
+			"legacy": false,
 			"link": "https://focaccai.itch.io/catrooms",
 			"note": "unusual game, i don't normally play games that border on the fine line of horror",
 			"ocean": true,
@@ -983,10 +1104,13 @@ window.VALHALLA_REVIEWS = {
 			"requested_by": "",
 			"short_minutes": 1,
 			"start_unix": 1797892662,
-			"trial_seconds": 600,
+			"trial_seconds": 600.0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": null,
@@ -998,6 +1122,7 @@ window.VALHALLA_REVIEWS = {
 			"game": "Keeper's Light",
 			"genre": "",
 			"id": 1797894169621,
+			"legacy": false,
 			"link": "https://milchinien.itch.io/keepers-light",
 			"note": "",
 			"ocean": false,
@@ -1006,10 +1131,13 @@ window.VALHALLA_REVIEWS = {
 			"requested_by": "",
 			"short_minutes": 2,
 			"start_unix": 1797893679,
-			"trial_seconds": 600,
+			"trial_seconds": 600.0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": null,
@@ -1021,6 +1149,7 @@ window.VALHALLA_REVIEWS = {
 			"game": "Shape Up and Ship Out",
 			"genre": "",
 			"id": 1797896228279,
+			"legacy": false,
 			"link": "https://bionictoothpick.itch.io/shape-up-and-ship-out",
 			"note": "This is my own game, so won't score.",
 			"ocean": true,
@@ -1029,10 +1158,13 @@ window.VALHALLA_REVIEWS = {
 			"requested_by": "",
 			"short_minutes": 6,
 			"start_unix": 1797895971,
-			"trial_seconds": 600,
+			"trial_seconds": 600.0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": null,
@@ -1044,6 +1176,7 @@ window.VALHALLA_REVIEWS = {
 			"game": "One More Card",
 			"genre": "",
 			"id": 1797896944926,
+			"legacy": false,
 			"link": "https://shadowregistergames.itch.io/one-more-card",
 			"note": "",
 			"ocean": false,
@@ -1052,10 +1185,13 @@ window.VALHALLA_REVIEWS = {
 			"requested_by": "",
 			"short_minutes": 7,
 			"start_unix": 1797896758,
-			"trial_seconds": 600,
+			"trial_seconds": 600.0,
 			"valhalla": false,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		},
 		{
 			"bt_score": 8.0,
@@ -1067,6 +1203,7 @@ window.VALHALLA_REVIEWS = {
 			"game": "Shaped In Ice",
 			"genre": "",
 			"id": 1797898530660,
+			"legacy": false,
 			"link": "https://novdea.itch.io/shaped-in-ice",
 			"note": "WOW! It's the holidays and the sound alone was worth being here for...not the sound effects, they were too loud.",
 			"ocean": false,
@@ -1075,12 +1212,42 @@ window.VALHALLA_REVIEWS = {
 			"requested_by": "",
 			"short_minutes": 0,
 			"start_unix": 1797897474,
-			"trial_seconds": 600,
+			"trial_seconds": 600.0,
 			"valhalla": true,
 			"video": "",
-			"vod": ""
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
+		},
+		{
+			"bt_score": null,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"clip": "",
+			"comment": "Neon Descent was 1 minute short of making it to Valhalla and earning a full review.",
+			"date": "2026-12-22 19:09:21",
+			"end_unix": 1797984561,
+			"game": "Neon Descent",
+			"genre": "",
+			"id": 1797984561056,
+			"link": "https://amarquis82.itch.io/neon-sprawl",
+			"note": "",
+			"ocean": false,
+			"overtime_seconds": 0,
+			"played_seconds": 562,
+			"requested_by": "",
+			"short_minutes": 1,
+			"start_unix": 1797983999,
+			"trial_seconds": 600,
+			"valhalla": false,
+			"video": "",
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-21 19:28:40"
+	"updated": "2026-12-22 19:09:21"
 };
