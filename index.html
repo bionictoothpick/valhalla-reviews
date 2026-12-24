@@ -177,6 +177,18 @@ details li.ok{color:var(--gold-hi)}
 .more:focus-visible{outline:2px solid var(--frost);outline-offset:2px}
 .haiku{margin:14px 0 4px;padding:10px 12px;text-align:center;font-family:Cinzel,serif;font-size:14px;line-height:1.7;color:#f3e3b8;background:#00000033;border-radius:10px;border:1px solid #ffffff12}
 .haiku i{display:block;font-style:normal}
+.marks{margin:14px 0 2px;padding:4px 0;list-style:none;border-top:1px solid #e8b94a33;border-bottom:1px solid #e8b94a33}
+.marks li{display:flex;align-items:center;gap:8px;padding:4px 0}
+.marks li+li{border-top:1px dashed #ffffff14}
+.marks .ic{width:24px;flex:none;text-align:center;font-size:18px;line-height:1.3}
+.marks .nm{flex:1;min-width:0;line-height:1.2;font-size:13px;color:var(--bone-dim)}
+.marks .nm b{font-family:Cinzel,serif;font-size:13px;color:var(--bone);margin-right:6px;white-space:nowrap}
+.marks .nm i{font-style:normal;white-space:nowrap}
+.marks .tp{display:flex;gap:1px;flex:none}
+.marks svg{width:13px;height:26px;display:block;color:#ffffff1f}
+.marks svg.on{color:var(--gold-hi);filter:drop-shadow(0 1px 1px #000a)}
+.marks li.top4 .tp svg{filter:drop-shadow(0 0 4px #ffd76acc)}
+.marks li.top4 .nm b{color:var(--gold-hi)}
 .cats{margin:12px 0 0;padding:0;list-style:none;font-size:14px}
 .cats li{padding:6px 0;border-top:1px dashed #ffffff1a;color:#d6d9df}
 .cats b{font-family:Cinzel,serif;font-size:12.5px;letter-spacing:.06em;color:#f3e3b8;margin-right:6px}
@@ -238,7 +250,6 @@ footer a{color:var(--frost)}
       <button data-f="all" aria-pressed="true">All</button>
       <button data-f="v" aria-pressed="false">Valhalla</button>
       <button data-f="s" aria-pressed="false">Fell Short</button>
-      <button data-f="o" aria-pressed="false">Old Sagas</button>
     </div>
     <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#efe4cc" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
       <input id="q" type="search" placeholder="Search the sagas…" aria-label="Search games"></label>
@@ -267,6 +278,8 @@ footer a{color:var(--frost)}
 <script>
 (() => {
   const trialOf = r => Number(r.trial_seconds) || 300;   // early reviews were 5-minute trials
+  // The old reviews stay in reviews.json, unseen, until each game is replayed on trial. true brings the section back.
+  const SHOW_OLD_SAGAS = false;
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   let data = {reviews: []}, filter = "all";
   const stories = {};   // review id -> its saga page
@@ -373,6 +386,27 @@ footer a{color:var(--frost)}
     return `<details><summary>${tries.length} attempts in the saga</summary><ol>${items}</ol></details>`;
   }
 
+  // BT's six marks for a game that reached Valhalla, 1-4 golden toothpicks each.
+  // In reviews.json: "marks": {"originality":3,"gameplay":4,"graphics":2,"sound":4,"controls":3,"replay":3}
+  // Any mark left out is skipped; with none at all the card looks as it always did.
+  const MARKS = [
+    ["originality", "🧭", "Uncharted Waters", "originality"],
+    ["gameplay", "⚔️", "Battle Joy", "gameplay & fun"],
+    ["graphics", "🌌", "Northern Lights", "graphics & art"],
+    ["sound", "🎶", "Skald's Song", "sound & music"],
+    ["controls", "⚓️", "Steady Helm", "controls & feel"],
+    ["replay", "🍻", "Einherjar's Return", "replay value"],
+  ];
+  const pickSvg = on => `<svg class="${on ? "on" : ""}" viewBox="0 0 13 26" aria-hidden="true"><g transform="rotate(16 6.5 13)" fill="currentColor"><circle cx="6.5" cy="1.7" r="1.35"/><circle cx="6.5" cy="4.3" r="1.35"/><path d="M5.6 6h1.8l.3 9L6.5 25.6 5.3 15z"/></g></svg>`;
+  function marks(r) {
+    const m = r.marks && typeof r.marks === "object" ? r.marks : {};
+    const rows = MARKS.map(([k, icon, name, plain]) => {
+      const n = Math.max(0, Math.min(4, Math.round(Number(m[k]) || 0)));
+      return n ? `<li class="${n === 4 ? "top4" : ""}"><span class="ic" aria-hidden="true">${icon}</span><span class="nm"><b>${esc(name)}</b> <i>${esc(plain)}</i></span><span class="tp" role="img" aria-label="${n} out of 4 golden toothpicks">${[1,2,3,4].map(x => pickSvg(x <= n)).join("")}</span></li>` : "";
+    }).join("");
+    return rows ? `<ul class="marks">${rows}</ul>` : "";
+  }
+
   function card(g, i) {
     const r = g.latest, n = g.tries.filter(t => !t.legacy).length;
     // the card picture: the newest try that has one (only our own cards/ files)
@@ -420,6 +454,7 @@ footer a{color:var(--frost)}
           ${shield("chat", "CHAT", r.chat_avg, votes)}
         </div>
         <div class="verdict"><strong>${r.bt_score != null && r.chat_avg != null ? (Math.abs(r.bt_score - r.chat_avg) < 0.5 ? "BT and chat agree" : r.bt_score > r.chat_avg ? "BT liked it more" : "Chat liked it more") : "Worthy of a full review"}</strong> · Chat: ${votes}</div>
+        ${marks(r)}
         ${r.note ? `<blockquote>“${esc(r.note)}”</blockquote>` : ""}
         ${L.btn}
         ${history(g.tries)}
@@ -462,7 +497,7 @@ footer a{color:var(--frost)}
     const genre = gsel.value;
     const match = g => (!q || key(g.latest.game).includes(q)) && (!genre || genresOf(g.latest).some(x => x.toLowerCase() === genre));
     let list = all.filter(g => !g.old && (filter === "all" || (filter !== "o" && (filter === "v") === !!g.latest.valhalla)) && match(g));
-    let old = all.filter(g => g.old && (filter === "all" || filter === "o") && match(g));
+    let old = !SHOW_OLD_SAGAS ? [] : all.filter(g => g.old && (filter === "all" || filter === "o") && match(g));
     const score = (g, f) => g.latest.valhalla && g.latest[f] != null ? g.latest[f] : -1;
     const sorters = {
       new: (a, b) => stamp(b.latest).localeCompare(stamp(a.latest)),
