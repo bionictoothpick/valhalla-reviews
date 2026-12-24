@@ -386,7 +386,7 @@ footer a{color:var(--frost)}
     return `<details><summary>${tries.length} attempts in the saga</summary><ol>${items}</ol></details>`;
   }
 
-  // BT's six marks for a game that reached Valhalla, 1-4 golden toothpicks each.
+  // BT's six marks for a game that reached Valhalla, 0-4 golden toothpicks each (0 shows four empty ones).
   // In reviews.json: "marks": {"originality":3,"gameplay":4,"graphics":2,"sound":4,"controls":3,"replay":3}
   // Any mark left out is skipped; with none at all the card looks as it always did.
   const MARKS = [
@@ -401,8 +401,9 @@ footer a{color:var(--frost)}
   function marks(r) {
     const m = r.marks && typeof r.marks === "object" ? r.marks : {};
     const rows = MARKS.map(([k, icon, name, plain]) => {
-      const n = Math.max(0, Math.min(4, Math.round(Number(m[k]) || 0)));
-      return n ? `<li class="${n === 4 ? "top4" : ""}"><span class="ic" aria-hidden="true">${icon}</span><span class="nm"><b>${esc(name)}</b> <i>${esc(plain)}</i></span><span class="tp" role="img" aria-label="${n} out of 4 golden toothpicks">${[1,2,3,4].map(x => pickSvg(x <= n)).join("")}</span></li>` : "";
+      if (m[k] == null || !Number.isFinite(Number(m[k]))) return "";
+      const n = Math.max(0, Math.min(4, Math.round(Number(m[k]))));
+      return `<li class="${n === 4 ? "top4" : ""}"><span class="ic" aria-hidden="true">${icon}</span><span class="nm"><b>${esc(name)}</b> <i>${esc(plain)}</i></span><span class="tp" role="img" aria-label="${n} out of 4 golden toothpicks">${[1,2,3,4].map(x => pickSvg(x <= n)).join("")}</span></li>`;
     }).join("");
     return rows ? `<ul class="marks">${rows}</ul>` : "";
   }
