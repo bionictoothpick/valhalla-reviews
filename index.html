@@ -61,6 +61,23 @@ h1{font-family:"Cinzel Decorative",Cinzel,serif;font-weight:900;font-size:clamp(
 .stat .n{font-family:Cinzel,serif;font-weight:700;font-size:30px;color:var(--gold-hi);line-height:1.1}
 .stat .l{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bone-dim);margin-top:4px}
 
+/* ---------- the queue ---------- */
+.queue{margin:0 0 34px;padding:20px 24px 14px;border:1px solid #6b4a1d;border-radius:14px;
+  background:repeating-linear-gradient(92deg,#ffffff05 0 2px,transparent 2px 9px),linear-gradient(180deg,#2c1c10,#1a110a);box-shadow:inset 0 1px 0 #ffffff10,0 10px 24px #0008}
+.q-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;margin-bottom:8px}
+.q-head h2{margin:0;font-size:24px;color:var(--gold-hi)}
+.q-head span{color:var(--bone-dim);font-size:15px}
+.queue ol{list-style:none;margin:0;padding:0}
+.queue li{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid #e8b94a26}
+.queue .pos{flex:none;width:1.6em;font-family:Cinzel,serif;font-weight:700;font-size:20px;color:var(--gold)}
+.queue .game{flex:1;min-width:0;overflow-wrap:anywhere;font-family:Cinzel,serif;font-weight:700;font-size:19px;color:var(--bone)}
+.queue .play{flex:none;margin:0;max-width:45%;overflow-wrap:anywhere}
+.queue .live{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 18px;padding:12px 14px;border:1px solid #e8b94a66;border-radius:10px;background:#e8b94a14}
+.queue .live .badge{flex:none}
+.queue .live .game{color:var(--gold-hi);font-size:22px}
+.queue .none{margin:0;padding:10px 0 8px;border-top:1px solid #e8b94a26;color:var(--bone-dim)}
+@media (max-width:560px){.queue{padding:16px 16px 8px}.queue .game{font-size:17px}.queue .live .badge{order:-1}.queue .live .game{flex-basis:100%;order:1;font-size:20px}.queue .live .play{order:2}}
+
 /* ---------- controls ---------- */
 .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:26px}
 .tabs{display:flex;background:#0f1424;border:1px solid #263049;border-radius:999px;padding:4px}
@@ -246,6 +263,7 @@ footer a{color:var(--frost)}
 
 <main class="wrap">
   <section class="stats" id="stats" aria-label="Totals"></section>
+  <section class="queue" id="queue" aria-labelledby="q-title" hidden></section>
   <div class="rule"></div>
   <div class="controls">
     <div class="tabs" role="group" aria-label="Show">
@@ -540,6 +558,29 @@ footer a{color:var(--frost)}
   document.getElementById("q").addEventListener("input", render);
   document.getElementById("genre").addEventListener("change", render);
   document.getElementById("sort").addEventListener("change", render);
+
+  // The game on trial and the ones waiting. The overlay writes queue.json when either changes.
+  // Viewers type these links, so only plain web addresses are used, and the button names the site it goes to.
+  function webLink(u) {
+    try { const x = new URL(String(u || "")); return /^https?:$/.test(x.protocol) && x.hostname.includes(".") && !x.username && !x.password ? x.href : ""; } catch { return ""; }
+  }
+  function showQueue(d) {
+    if (!d || !Array.isArray(d.queue)) return;
+    const list = d.queue, max = Number(d.max) || 5, now = d.on_trial;
+    const entry = g => {
+      const u = webLink(g.link);
+      return `<span class="game">${esc(g.game)}</span>${u ? `<a class="play" href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow ugc" aria-label="${esc(g.game)} on ${esc(site(u))}">${esc(site(u))} ↗</a>` : ""}`;
+    };
+    // the overlay repeats "seen" every 20 minutes; an older one never got its end (a crash, say), so it isn't shown
+    const live = now && now.game && Date.now() / 1000 - Number(now.seen) < 35 * 60;
+    const rows = list.map((g, i) => `<li><span class="pos">${i + 1}</span>${entry(g)}</li>`).join("");
+    const box = document.getElementById("queue");
+    box.innerHTML = (live ? `<div class="live"><span class="badge v">On trial now</span>${entry(now)}</div>` : "")
+      + `<div class="q-head"><h2 id="q-title">Next to set sail</h2><span>${list.length >= max ? "The queue is full" : `${list.length} of ${max} places taken`}</span></div>`
+      + (rows ? `<ol>${rows}</ol>` : `<p class="none">No games are waiting. Ask for one and it could be next.</p>`);
+    box.hidden = false;
+  }
+  fetch("queue.json?ts=" + Date.now(), {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(showQueue).catch(() => {});
 
   // reviews.json is the real data; reviews.js is a copy so the page also works opened straight from disk
   const sagas = fetch("stories/stories.json?ts=" + Date.now(), {cache: "no-store"})

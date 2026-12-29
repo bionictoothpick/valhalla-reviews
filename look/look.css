@@ -21,7 +21,7 @@ html[data-look=retro] .sky{background:
 html[data-look=retro] :is(.stars,.aurora,.mountains){display:none}
 
 /* a neon box with stepped corners: the frame is four shadows, so the corners stay open */
-html[data-look=retro] :is(.card,.stats,.panel,.shield,.look-btn,.tabs,.search,select,.who button,.links a,.ask a,.toast){
+html[data-look=retro] :is(.card,.stats,.panel,.shield,.look-btn,.queue,.tabs,.search,select,.who button,.links a,.ask a,.toast){
   border:0;border-radius:0;box-shadow:0 -3px 0 var(--c),0 3px 0 var(--c),-3px 0 0 var(--c),3px 0 0 var(--c),0 0 20px color-mix(in srgb,var(--c) 38%,transparent)}
 
 html[data-look=retro] .look-btn{--c:var(--gold);top:20px;right:22px;background:#0a0a1ee8;color:var(--gold);font:400 22px/1 var(--sm);letter-spacing:.03em}
@@ -55,6 +55,16 @@ html[data-look=retro] .stat:nth-child(1){--row:#fff}html[data-look=retro] .stat:
 html[data-look=retro] .stat:nth-child(3){--row:#ff7ae0}html[data-look=retro] .stat:nth-child(4){--row:var(--green)}
 html[data-look=retro] .stat:nth-child(5){--row:var(--cyan)}
 html[data-look=retro] .rule{display:none}
+
+/* the queue: a high-score table */
+html[data-look=retro] .queue{--c:var(--pink);background:repeating-linear-gradient(#0000 0 3px,#0004 3px 4px),var(--tube);margin:0 3px 36px}
+html[data-look=retro] .q-head h2{font:400 18px/1.45 var(--big);text-transform:uppercase;color:var(--gold);text-shadow:0 0 16px #ffd23e55}
+html[data-look=retro] .q-head span{font:400 21px/1.2 var(--sm);letter-spacing:.03em}
+html[data-look=retro] .queue :is(li,.none){border-top-color:#ffffff24}
+html[data-look=retro] .queue .live{border:2px solid var(--gold);border-radius:0;background:#ffd23e14}
+html[data-look=retro] .queue .live .game{color:var(--gold);font-size:28px}
+html[data-look=retro] .queue .pos{font:400 15px/1.5 var(--big);color:var(--pink)}
+html[data-look=retro] .queue .game{font:400 25px/1.2 var(--sm);letter-spacing:.03em}
 
 /* controls */
 html[data-look=retro] .controls{gap:18px;padding:0 3px;margin-bottom:32px}
