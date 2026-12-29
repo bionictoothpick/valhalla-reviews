@@ -4,11 +4,15 @@
 	"queue": [
 		{
 			"game": "Solid by Nine",
-			"link": ""
+			"link": "https://surrendereddd.itch.io/solid-by-nine"
 		},
 		{
 			"game": "No One Will Come Looking",
-			"link": ""
+			"link": "https://hdgames2484.itch.io/no-one-will-come-looking"
+		},
+		{
+			"game": "Barely Welded",
+			"link": "https://sparepower.itch.io/barely-welded"
 		}
 	]
 }
