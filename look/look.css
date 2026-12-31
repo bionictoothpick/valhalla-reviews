@@ -120,7 +120,7 @@ html[data-look=retro] .vlabels{font:400 20px/1 var(--sm);margin-top:10px;color:v
 html[data-look=retro] .marks{border-color:#ffffff24}
 html[data-look=retro] .marks li+li{border-top-color:#ffffff1c}
 html[data-look=retro] .marks .nm{font-size:14px;color:var(--ash)}
-html[data-look=retro] .marks .nm b,html[data-look=retro] .marks li.top4 .nm b{font:400 21px/1 var(--sm);color:var(--bone)}
+html[data-look=retro] .marks .nm b,html[data-look=retro] .marks li.top4 .nm b{font:400 25px/1 var(--sm);letter-spacing:.02em;color:var(--bone)}
 html[data-look=retro] .marks li.top4 .nm b{color:var(--gold)}
 html[data-look=retro] .marks .tp svg,html[data-look=retro] .marks li.top4 .tp svg{width:16px;height:28px;filter:none;background:url(toothpick_empty.png) center/100% 100%;image-rendering:pixelated}
 html[data-look=retro] .marks .tp svg.on,html[data-look=retro] .marks li.top4 .tp svg.on{background-image:url(toothpick.png)}
