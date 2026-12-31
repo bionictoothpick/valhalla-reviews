@@ -1324,7 +1324,7 @@ window.VALHALLA_REVIEWS = {
 			"vod_start_at": -1
 		},
 		{
-			"bt_score": null,
+			"bt_score": 7.0,
 			"chat_avg": null,
 			"chat_votes": 0,
 			"clip": "https://www.twitch.tv/bionic_toothpick/clip/ScrumptiousPlumpNightingaleDBstyle-w1PHB0wo9VzyFlsy",
@@ -1361,5 +1361,5 @@ window.VALHALLA_REVIEWS = {
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-30 19:31:36"
+	"updated": "2026-12-30 19:35:22"
 };
