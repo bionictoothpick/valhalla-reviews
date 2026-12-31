@@ -1322,8 +1322,44 @@
 			"vod_end": "",
 			"vod_end_at": -1,
 			"vod_start_at": -1
+		},
+		{
+			"bt_score": null,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"clip": "https://www.twitch.tv/bionic_toothpick/clip/ScrumptiousPlumpNightingaleDBstyle-w1PHB0wo9VzyFlsy",
+			"comment": "Solid by Nine made it to Valhalla and is worthy of a full review!",
+			"date": "2026-12-30 19:31:36",
+			"end_unix": 1798677096,
+			"game": "Solid by Nine",
+			"genre": "",
+			"id": 1798677096873,
+			"image": "cards/solid-by-nine-1798675812.jpg",
+			"link": "https://surrendereddd.itch.io/solid-by-nine",
+			"marks": {
+				"controls": 4,
+				"gameplay": 3,
+				"graphics": 4,
+				"originality": 4,
+				"replay": 1,
+				"sound": 3
+			},
+			"note": "",
+			"ocean": false,
+			"overtime_seconds": 864,
+			"played_seconds": 1464,
+			"requested_by": "richipogchamp",
+			"short_minutes": 0,
+			"start_unix": 1798675632,
+			"trial_seconds": 600,
+			"valhalla": true,
+			"video": "",
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-23 09:01:41"
+	"updated": "2026-12-30 19:31:36"
 }
