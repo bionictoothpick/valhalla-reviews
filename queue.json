@@ -1,11 +1,11 @@
 {
 	"max": 5,
-	"on_trial": null,
+	"on_trial": {
+		"game": "Solid by Nine",
+		"link": "https://surrendereddd.itch.io/solid-by-nine",
+		"seen": 1798675632
+	},
 	"queue": [
-		{
-			"game": "Solid by Nine",
-			"link": "https://surrendereddd.itch.io/solid-by-nine"
-		},
 		{
 			"game": "No One Will Come Looking",
 			"link": "https://hdgames2484.itch.io/no-one-will-come-looking"
