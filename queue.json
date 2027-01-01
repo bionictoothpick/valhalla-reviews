@@ -1,11 +1,11 @@
 {
 	"max": 5,
-	"on_trial": null,
+	"on_trial": {
+		"game": "Out of shape",
+		"link": "https://azzaisme.itch.io/out-of-shape",
+		"seen": 1798819515
+	},
 	"queue": [
-		{
-			"game": "Out of shape",
-			"link": "https://azzaisme.itch.io/out-of-shape"
-		},
 		{
 			"game": "junkyard bloodsport",
 			"link": "https://brewgazer.itch.io/junkyard-bloodsport"
