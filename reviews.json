@@ -1437,7 +1437,7 @@
 			"bt_score": null,
 			"chat_avg": null,
 			"chat_votes": 0,
-			"clip": "",
+			"clip": "https://www.twitch.tv/bionic_toothpick/clip/TriangularTriumphantPhoneSeemsGood-d8ClFiJJwqFo6zlb",
 			"comment": "FRUT was 7 minutes short of making it to Valhalla and earning a full review.",
 			"date": "2027-01-01 11:04:17",
 			"end_unix": 1798819457,
@@ -1464,5 +1464,5 @@
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2027-01-01 11:04:17"
+	"updated": "2027-01-01 11:04:32"
 }
