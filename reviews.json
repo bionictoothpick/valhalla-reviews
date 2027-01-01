@@ -1461,8 +1461,44 @@
 			"vod_end": "",
 			"vod_end_at": -1,
 			"vod_start_at": -1
+		},
+		{
+			"bt_score": 8.5,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"clip": "https://www.twitch.tv/bionic_toothpick/clip/PlainPerfectWolfPogChamp-s6ful46OI14sHtSi",
+			"comment": "Out of shape made it to Valhalla and is worthy of a full review!",
+			"date": "2027-01-01 11:28:53",
+			"end_unix": 1798820933,
+			"game": "Out of shape",
+			"genre": "Platformer, Adventure",
+			"id": 1798820933608,
+			"image": "cards/out-of-shape-1798819786.jpg",
+			"link": "https://azzaisme.itch.io/out-of-shape",
+			"marks": {
+				"controls": 4,
+				"gameplay": 4,
+				"graphics": 3,
+				"originality": 3,
+				"replay": 3,
+				"sound": 2
+			},
+			"note": "",
+			"ocean": false,
+			"overtime_seconds": 313,
+			"played_seconds": 913,
+			"requested_by": "Azzaisme",
+			"short_minutes": 0,
+			"start_unix": 1798819515,
+			"trial_seconds": 600,
+			"valhalla": true,
+			"video": "",
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2027-01-01 11:04:32"
+	"updated": "2027-01-01 11:28:53"
 }
