@@ -1549,6 +1549,7 @@ window.VALHALLA_REVIEWS = {
 			"genre": "",
 			"id": 1798827281570,
 			"image": "cards/vibe-knuckle-1798826838.jpg",
+			"legacy": false,
 			"link": "https://yealeygames.itch.io/vibeknuckle",
 			"marks": {
 				"controls": 3,
@@ -1564,6 +1565,39 @@ window.VALHALLA_REVIEWS = {
 			"requested_by": "",
 			"short_minutes": 0,
 			"start_unix": 1798826658,
+			"trial_seconds": 600.0,
+			"valhalla": true,
+			"video": "",
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
+		},
+		{
+			"bt_score": 10.0,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"clip": "https://www.twitch.tv/bionic_toothpick/clip/TolerantAssiduousMartenNotATK-I7WB9RzfNFJbDP9t",
+			"comment": "Valheim made it to Valhalla and is worthy of a full review!",
+			"date": "2027-01-01 14:23:31",
+			"end_unix": 1798831411,
+			"game": "Valheim",
+			"genre": "",
+			"id": 1798831411236,
+			"image": "cards/valheim-1798830399.jpg",
+			"link": "",
+			"marks": {
+				"gameplay": 4,
+				"graphics": 3,
+				"sound": 4
+			},
+			"note": "",
+			"ocean": false,
+			"overtime_seconds": 592,
+			"played_seconds": 1192,
+			"requested_by": "",
+			"short_minutes": 0,
+			"start_unix": 1798830219,
 			"trial_seconds": 600,
 			"valhalla": true,
 			"video": "",
@@ -1574,5 +1608,5 @@ window.VALHALLA_REVIEWS = {
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2027-01-01 13:14:41"
+	"updated": "2027-01-01 14:23:31"
 };

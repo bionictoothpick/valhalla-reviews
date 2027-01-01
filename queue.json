@@ -1,9 +1,5 @@
 {
 	"max": 5,
-	"on_trial": {
-		"game": "Valheim",
-		"link": "",
-		"seen": 1798830219
-	},
+	"on_trial": null,
 	"queue": []
 }
