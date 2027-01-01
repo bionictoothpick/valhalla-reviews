@@ -1,11 +1,11 @@
 {
 	"max": 5,
-	"on_trial": null,
+	"on_trial": {
+		"game": "junkyard bloodsport",
+		"link": "https://brewgazer.itch.io/junkyard-bloodsport",
+		"seen": 1798821196
+	},
 	"queue": [
-		{
-			"game": "junkyard bloodsport",
-			"link": "https://brewgazer.itch.io/junkyard-bloodsport"
-		},
 		{
 			"game": "Vibe Knuckle",
 			"link": "https://yealeygames.itch.io/vibeknuckle"
