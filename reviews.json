@@ -1497,8 +1497,43 @@
 			"vod_end": "",
 			"vod_end_at": -1,
 			"vod_start_at": -1
+		},
+		{
+			"bt_score": 8.0,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"clip": "https://www.twitch.tv/bionic_toothpick/clip/CalmPreciousAlligatorYee-akm83psgielDImwK",
+			"comment": "junkyard bloodsport made it to Valhalla and is worthy of a full review!",
+			"date": "2027-01-01 12:02:05",
+			"end_unix": 1798822925,
+			"game": "junkyard bloodsport",
+			"genre": "",
+			"id": 1798822925798,
+			"image": "cards/junkyard-bloodsport-1798821448.jpg",
+			"link": "https://brewgazer.itch.io/junkyard-bloodsport",
+			"marks": {
+				"controls": 2,
+				"gameplay": 3,
+				"graphics": 4,
+				"replay": 3,
+				"sound": 3
+			},
+			"note": "Junkyard Bloodsport is a chaotic eight-car demolition brawl where you smash rivals or race them. I loved upgrading my heap and the pure joy of watching cars tear apart, though physics glitches sometimes get in the way. The sound and art are solid, making it a fun retro arcade blast.",
+			"ocean": false,
+			"overtime_seconds": 657,
+			"played_seconds": 1257,
+			"requested_by": "brewgazer",
+			"short_minutes": 0,
+			"start_unix": 1798821196,
+			"trial_seconds": 600,
+			"valhalla": true,
+			"video": "",
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2027-01-01 11:28:53"
+	"updated": "2027-01-01 12:02:05"
 }

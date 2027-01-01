@@ -1,10 +1,6 @@
 {
 	"max": 5,
-	"on_trial": {
-		"game": "junkyard bloodsport",
-		"link": "https://brewgazer.itch.io/junkyard-bloodsport",
-		"seen": 1798822400
-	},
+	"on_trial": null,
 	"queue": [
 		{
 			"game": "Vibe Knuckle",
