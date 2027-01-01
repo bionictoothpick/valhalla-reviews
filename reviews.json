@@ -1432,8 +1432,37 @@
 			"vod_end": "",
 			"vod_end_at": -1,
 			"vod_start_at": -1
+		},
+		{
+			"bt_score": null,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"clip": "",
+			"comment": "FRUT was 7 minutes short of making it to Valhalla and earning a full review.",
+			"date": "2027-01-01 11:04:17",
+			"end_unix": 1798819457,
+			"game": "FRUT",
+			"genre": "",
+			"id": 1798819457321,
+			"image": "cards/frut-1798819444.jpg",
+			"link": "",
+			"marks": {},
+			"note": "",
+			"ocean": false,
+			"overtime_seconds": 0,
+			"played_seconds": 193,
+			"requested_by": "SHMIAM",
+			"short_minutes": 7,
+			"start_unix": 1798819205,
+			"trial_seconds": 600,
+			"valhalla": false,
+			"video": "",
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2027-01-01 10:59:50"
+	"updated": "2027-01-01 11:04:17"
 }

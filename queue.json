@@ -1,10 +1,6 @@
 {
 	"max": 5,
-	"on_trial": {
-		"game": "FRUT",
-		"link": "",
-		"seen": 1798819205
-	},
+	"on_trial": null,
 	"queue": [
 		{
 			"game": "Out of shape",
