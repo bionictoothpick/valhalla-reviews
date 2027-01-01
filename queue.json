@@ -1,10 +1,9 @@
 {
 	"max": 5,
-	"on_trial": null,
-	"queue": [
-		{
-			"game": "Vibe Knuckle",
-			"link": "https://yealeygames.itch.io/vibeknuckle"
-		}
-	]
+	"on_trial": {
+		"game": "Vibe Knuckle",
+		"link": "https://yealeygames.itch.io/vibeknuckle",
+		"seen": 1798823119
+	},
+	"queue": []
 }
