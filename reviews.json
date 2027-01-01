@@ -1335,6 +1335,7 @@
 			"genre": "",
 			"id": 1798677096873,
 			"image": "cards/solid-by-nine-1798675812.jpg",
+			"legacy": false,
 			"link": "https://surrendereddd.itch.io/solid-by-nine",
 			"marks": {
 				"controls": 4,
@@ -1351,7 +1352,7 @@
 			"requested_by": "richipogchamp",
 			"short_minutes": 0,
 			"start_unix": 1798675632,
-			"trial_seconds": 600,
+			"trial_seconds": 600.0,
 			"valhalla": true,
 			"video": "",
 			"vod": "",
@@ -1371,6 +1372,7 @@
 			"genre": "Horror, Puzzle",
 			"id": 1798678316393,
 			"image": "cards/no-one-will-come-looking-1798677587.jpg",
+			"legacy": false,
 			"link": "https://hdgames2484.itch.io/no-one-will-come-looking",
 			"marks": {
 				"controls": 3,
@@ -1387,6 +1389,42 @@
 			"requested_by": "NA",
 			"short_minutes": 0,
 			"start_unix": 1798677407,
+			"trial_seconds": 600.0,
+			"valhalla": true,
+			"video": "",
+			"vod": "",
+			"vod_end": "",
+			"vod_end_at": -1,
+			"vod_start_at": -1
+		},
+		{
+			"bt_score": null,
+			"chat_avg": null,
+			"chat_votes": 0,
+			"clip": "https://www.twitch.tv/bionic_toothpick/clip/EnthusiasticAgreeableTaroItsBoshyTime-qqLVbbdyXp-alODB",
+			"comment": "Barely Welded made it to Valhalla and is worthy of a full review!",
+			"date": "2027-01-01 10:59:50",
+			"end_unix": 1798819190,
+			"game": "Barely Welded",
+			"genre": "",
+			"id": 1798819190089,
+			"image": "cards/barely-welded-1798817626.jpg",
+			"link": "https://sparepower.itch.io/barely-welded",
+			"marks": {
+				"controls": 4,
+				"gameplay": 4,
+				"graphics": 3,
+				"originality": 2,
+				"replay": 3,
+				"sound": 4
+			},
+			"note": "Barely Welded feels like a solid sandbox where you pick up scrap and build weapons. The controls are smooth and the music has a catchy robotic western vibe. It reminds me of old point-and-click games but needs a mini-map for navigation. !review note I certainly think the game is fun. !review genre Action, Roguelike",
+			"ocean": false,
+			"overtime_seconds": 472,
+			"played_seconds": 1072,
+			"requested_by": "MrTumnas",
+			"short_minutes": 0,
+			"start_unix": 1798817446,
 			"trial_seconds": 600,
 			"valhalla": true,
 			"video": "",
@@ -1397,5 +1435,5 @@
 		}
 	],
 	"trial_seconds": 600,
-	"updated": "2026-12-30 19:51:56"
+	"updated": "2027-01-01 10:59:50"
 }

@@ -1,10 +1,6 @@
 {
 	"max": 5,
-	"on_trial": {
-		"game": "Barely Welded",
-		"link": "https://sparepower.itch.io/barely-welded",
-		"seen": 1798818679
-	},
+	"on_trial": null,
 	"queue": [
 		{
 			"game": "FRUT",
