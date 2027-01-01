@@ -1,11 +1,11 @@
 {
 	"max": 5,
-	"on_trial": null,
+	"on_trial": {
+		"game": "FRUT",
+		"link": "",
+		"seen": 1798819205
+	},
 	"queue": [
-		{
-			"game": "FRUT",
-			"link": ""
-		},
 		{
 			"game": "Out of shape",
 			"link": "https://azzaisme.itch.io/out-of-shape"
