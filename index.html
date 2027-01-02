@@ -78,12 +78,9 @@ h1{font-family:"Cinzel Decorative",Cinzel,serif;font-weight:900;font-size:clamp(
 .queue .none{margin:0;padding:10px 0 8px;border-top:1px solid #e8b94a26;color:var(--bone-dim)}
 @media (max-width:560px){.queue{padding:16px 16px 8px}.queue .game{font-size:17px}.queue .live .badge{order:-1}.queue .live .game{flex-basis:100%;order:1;font-size:20px}.queue .live .play{order:2}}
 
-/* ---------- time played: the queue's box ---------- */
+/* the playing time beside "Playing now", in the queue's box */
 .queue .time{flex:none;font-family:Cinzel,serif;font-weight:700;font-size:18px;color:var(--gold-hi);white-space:nowrap}
-.hours details{margin:0;border-top:1px solid #e8b94a26;padding:10px 0 6px}
-.hours details[open] summary{margin-bottom:10px}
 html[data-look=retro] .queue .time{font:400 25px/1.2 "Jersey 10","Press Start 2P",monospace;letter-spacing:.03em;color:#6dff6b}
-html[data-look=retro] .hours details{border-top-color:#ffffff24}
 
 /* ---------- controls ---------- */
 .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:26px}
@@ -273,7 +270,6 @@ footer a{color:var(--frost)}
 <main class="wrap">
   <section class="stats" id="stats" aria-label="Totals"></section>
   <section class="queue" id="queue" aria-labelledby="q-title" hidden></section>
-  <section class="queue hours" id="hours" aria-labelledby="h-title" hidden></section>
   <div class="rule"></div>
   <div class="controls">
     <div class="tabs" role="group" aria-label="Show">
@@ -597,25 +593,19 @@ footer a{color:var(--frost)}
       + (rows ? `<ol>${rows}</ol>` : `<p class="none">No games are waiting. Ask for one and it could be next.</p>`);
     box.hidden = false;
   }
-  fetch("queue.json?ts=" + Date.now(), {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(showQueue).catch(() => {});
+  const waiting = fetch("queue.json?ts=" + Date.now(), {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(showQueue).catch(() => {});
 
-  function showHours(d) {
+  // Playing times: for the cards and "Sort by time played". While BT is live and not reviewing, "Playing now" goes on top of the queue.
+  function showPlaytime(d) {
     if (!d || !Array.isArray(d.games)) return;
-    const list = d.games.filter(g => g && g.game && Number(g.seconds) >= 60).sort((a, b) => b.seconds - a.seconds), now = d.playing;
-    for (const g of list) played.set(nameKey(g.game), Number(g.seconds));
+    for (const g of d.games) if (g && g.game && Number(g.seconds) >= 60) played.set(nameKey(g.game), Number(g.seconds));
     // the overlay repeats "seen" every 20 minutes, like the game on trial
-    const live = now && now.game && Date.now() / 1000 - Number(now.seen) < 35 * 60;
-    if (!list.length && !live) return;
-    const row = (g, i) => `<li><span class="pos">${i + 1}</span><span class="game">${esc(g.game)}</span><span class="time">${hm(g.seconds)}</span></li>`;
-    const TOP = 5, rest = list.slice(TOP);
-    const box = document.getElementById("hours");
-    box.innerHTML = (live ? `<div class="live"><span class="badge v">Playing now</span><span class="game">${esc(now.game)}</span>${Number(now.seconds) >= 60 ? `<span class="time">${hm(now.seconds)} so far</span>` : ""}</div>` : "")
-      + `<div class="q-head"><h2 id="h-title">Time played</h2><span>${list.length} game${list.length === 1 ? "" : "s"}, ${hm(list.reduce((t, g) => t + Number(g.seconds), 0))} in all</span></div>`
-      + `<ol>${list.slice(0, TOP).map(row).join("")}</ol>`
-      + (rest.length ? `<details><summary>${rest.length} more game${rest.length === 1 ? "" : "s"}</summary><ol>${rest.map((g, i) => row(g, i + TOP)).join("")}</ol></details>` : "");
-    box.hidden = false;
+    const now = d.playing;
+    if (!now || !now.game || Date.now() / 1000 - Number(now.seen) >= 35 * 60) return;
+    waiting.then(() => document.getElementById("queue").insertAdjacentHTML("afterbegin",
+      `<div class="live"><span class="badge v">Playing now</span><span class="game">${esc(now.game)}</span>${Number(now.seconds) >= 60 ? `<span class="time">${hm(now.seconds)} so far</span>` : ""}</div>`));
   }
-  const hours = fetch("playtime.json?ts=" + Date.now(), {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(showHours).catch(() => {});
+  const hours = fetch("playtime.json?ts=" + Date.now(), {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(showPlaytime).catch(() => {});
 
   // reviews.json is the real data; reviews.js is a copy so the page also works opened straight from disk
   const sagas = fetch("stories/stories.json?ts=" + Date.now(), {cache: "no-store"})
