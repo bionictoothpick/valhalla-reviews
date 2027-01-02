@@ -1,0 +1,92 @@
+/* The review cards, both looks: every part has its own fixed place, so all cards come out the same height.
+   Loaded after look.css. Whenever this file changes, raise the number in index.html's "look/cards.css?v=1". */
+.grid{align-items:stretch}
+.card.u{display:flex;flex-direction:column;padding-bottom:24px}
+.card.u .banner{flex:none;width:auto;padding:0;border-left:0;border-right:0;border-top:0;}
+.card.u .top{flex-wrap:nowrap;height:28px}
+.card.u .date{white-space:nowrap;font-size:13px}
+.card.u h2{font-size:22px;line-height:27px;height:54px;margin:10px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card.u .meta{height:22px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.u .meta i{font-style:normal;color:var(--frost)}
+.card.u .zone{height:152px;margin:10px 0 0;display:flex;flex-direction:column;justify-content:center}
+.card.u .shields{margin:0}
+.card.u .verdict{margin-top:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.u .voyage{margin:34px 0 0}
+.card.u .short{margin:0;text-align:center}
+.card.u .say{min-height:126px;margin-bottom:16px;padding-left:12px;border-left:3px solid var(--gold)}
+.card.u.s .say{border-left-color:#33415f}
+.card.u .say p{margin:0;font-size:16px;line-height:24px;color:var(--bone)}
+.card.u .say p.q{font-style:italic}.card.u .say p:not(.q){color:var(--bone-dim)}
+.card.u .row{display:flex;gap:6px;height:38px;margin-top:auto}
+.card.u .row .play{margin:0;flex:1 1 auto;justify-content:center;white-space:nowrap;padding:0 8px;letter-spacing:.03em}
+html[data-look=retro] .card.u h2{font-size:14px;line-height:23px;height:46px;margin:14px 0 10px}
+html[data-look=retro] .card.u .date{font-size:19px}
+html[data-look=retro] .card.u .shield{height:100px;width:112px;padding:10px 4px 8px}
+html[data-look=retro] .card.u .verdict{margin-top:14px}
+html[data-look=retro] .card.u .voyage{margin:46px 0 0}
+html[data-look=retro] .card.u .say{border-left:4px solid var(--c)}html[data-look=retro] .card.u .say p.q{font-style:normal}
+html[data-look=retro] .card.u .say p{font-size:15.5px}
+
+/* the drawing for a game with no picture */
+.art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.art{background:linear-gradient(var(--a),var(--b) 62%,#0a1526 62%)}
+.art .pix{display:none}
+.art.p0{--a:#0b1838;--b:#2f6f86;--l:#5dffc0}.art.p1{--a:#160f33;--b:#6b4a8f;--l:#c58bff}
+.art.p2{--a:#1a1426;--b:#b5623a;--l:#ffcf7a}.art.p3{--a:#08202b;--b:#3f8a6b;--l:#8fd3ff}
+.card.s .art svg{filter:saturate(.6) brightness(.85)}
+html[data-look=retro] .art svg{display:none}
+html[data-look=retro] .art .pix{display:block;position:absolute;inset:0;overflow:hidden;image-rendering:pixelated;
+  background:linear-gradient(var(--a) 0 22%,var(--m) 22% 42%,var(--n) 42% 58%,var(--b) 58% 70%,#120a2e 70%)}
+html[data-look=retro] .art.p0{--a:#0b0620;--m:#220c4a;--n:#5c187a;--b:#d63496}html[data-look=retro] .art.p1{--a:#04102e;--m:#0a2a5c;--n:#12588a;--b:#2fb0c8}
+html[data-look=retro] .art.p2{--a:#1c0630;--m:#54104e;--n:#a8305a;--b:#ff8a4a}html[data-look=retro] .art.p3{--a:#06182a;--m:#0c3a44;--n:#126a58;--b:#4cc872}
+.pix b{position:absolute;left:50%;top:30%;width:120px;height:40%;margin-left:-60px;border-radius:0;
+  background:repeating-linear-gradient(#0000 0 9px,var(--n) 9px 12px),linear-gradient(#ffe26a,#ff6a5a);clip-path:polygon(30% 0,70% 0,70% 10%,85% 10%,85% 30%,95% 30%,95% 60%,100% 60%,100% 100%,0 100%,0 60%,5% 60%,5% 30%,15% 30%,15% 10%,30% 10%)}
+.pix u{position:absolute;left:0;right:0;top:70%;bottom:0;border-top:3px solid #ff9df0;
+  background:repeating-linear-gradient(#0000 0 12px,#b52fa0 12px 14px),repeating-linear-gradient(90deg,#0000 0 34px,#b52fa0 34px 36px)}
+.pix s{position:absolute;width:100px;height:76px;top:calc(70% - 58px);left:12%;background:url(longship.png) 0 0/100% 100%}
+.pix em{position:absolute;width:60px;height:72px;top:calc(70% - 66px);right:9%;background:url(gate.png) 0 0/100% 100%}
+.v .pix s{left:44%}.s .pix em{width:30px;height:36px;top:calc(70% - 33px);right:7%;opacity:.75}
+.oc .pix em{display:none}.oc .pix s{transform:scaleX(-1);left:20%}
+
+/* all six categories */
+.six .sh{height:24px;line-height:24px;font-size:14px;color:var(--gold-hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.six .marks{margin:0;padding:0}
+.six .marks li{height:38px;padding:0}
+.six .marks .nm b{line-height:18px}.six .marks .nm i{line-height:16px}
+.six .ns{flex:none;font-size:13.5px;color:var(--bone-dim)}
+.six.wait .sh{color:var(--bone-dim)}
+.six.never .sh{color:var(--bone-dim)}
+.six.never .ic{filter:grayscale(1);opacity:.55}
+.six.never .nm b,.six.never .nm i,html[data-look=retro] .six.never .nm b{color:#8f97a8}
+.card.s .six .marks{border-color:#33415f}
+.card.u .six{margin:10px 0 14px}
+html[data-look=retro] .six .sh{font:400 20px/24px var(--sm);letter-spacing:.02em}
+html[data-look=retro] .six .marks .nm b{font-size:23px;line-height:20px}
+html[data-look=retro] .six .marks .nm i{font-size:12.5px;line-height:15px}
+html[data-look=retro] .six .marks .tp svg,html[data-look=retro] .six .marks li.top4 .tp svg{height:26px}
+html[data-look=retro] .six .ns{font:400 19px/1 var(--sm)}
+html[data-look=retro] .six.never .nm b{color:#9a92c4}
+
+/* the whole comment: the links stay on the bottom edge, and the row is as tall as its longest comment */
+.card.u .say p.lg{font-size:15px;line-height:21px}
+html[data-look=retro] .card.u .say p.lg{font-size:14px;line-height:20px}
+html[data-look=retro] .card.u h2.long{font-size:12.5px}
+html[data-look=retro] .card.u .meta{font-size:13.5px}
+/* room for today's longest comment on every card, so all cards match; a longer one would only stretch its own row */
+html[data-look=retro] .card.u .say{min-height:140px}
+.card.u .meta.long{font-size:13px;letter-spacing:-.01em}
+html[data-look=retro] .card.u .meta.long{font-size:12px}
+/* the narrowest phones */
+@media (max-width:389px){
+  .card.u{padding-left:13px;padding-right:13px}
+  .card.u .banner{margin-left:-13px;margin-right:-13px}
+  .card.u .badge{letter-spacing:.08em}
+  .card.u h2.long{font-size:18px}
+  html[data-look=retro] .card.u h2.long{font-size:11px}
+  .card.u .meta.long,html[data-look=retro] .card.u .meta.long{font-size:11.5px}
+  html[data-look=retro] .card.u .meta{font-size:12.5px}
+  html[data-look=retro] .card.u .date{font-size:16px}
+  html[data-look=retro] .card.u .badge{font-size:18px;letter-spacing:.02em}
+  html[data-look=retro] .six .sh{font-size:18px}
+  html[data-look=retro] .card.u .row .play{font-size:18px;padding:0 4px}
+}

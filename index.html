@@ -247,6 +247,7 @@ footer a{color:var(--frost)}
 @media (max-width:560px){body{font-size:16px}.stats{grid-template-columns:repeat(2,1fr);margin-top:-10px}.stat:last-child{grid-column:1/-1}.grid{grid-template-columns:1fr}.shield{width:84px;height:84px}.shield .score{font-size:26px}header.hero{padding-top:44px}}
 </style>
 <link rel="stylesheet" href="look/look.css?v=4">
+<link rel="stylesheet" href="look/cards.css?v=1">
 <script src="look/look.js"></script>
 </head>
 <body>
@@ -377,7 +378,8 @@ footer a{color:var(--frost)}
     const l = link(tries);
     const oldNoLink = tries.every(t => t.legacy) && !l.exact && !tries.some(t => t.jam);
     const btn = oldNoLink ? "" : `<a class="play${l.exact ? "" : " find"}" href="${esc(l.url)}" target="_blank" rel="noopener">${l.exact ? `▶ Play on ${esc(site(l.url))}` : "Find it on itch.io"} ↗</a>`;
-    const title = name => oldNoLink ? `<h2>${esc(name)}</h2>` : `<h2><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(name)}</a></h2>`;
+    const big = tries[tries.length - 1].game.length > 32 ? ` class="long"` : "";   // a long name gets smaller letters in the retro look
+    const title = name => oldNoLink ? `<h2${big}>${esc(name)}</h2>` : `<h2${big}><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(name)}</a></h2>`;
     // the newest try that has them: the clip of the big moment, and the whole review (your video first, else the Twitch broadcast)
     const newest = f => { for (let i = tries.length - 1; i >= 0; i--) { const u = safe(f(tries[i])); if (u) return u; } return ""; };
     const clip = newest(t => t.clip), full = newest(t => t.video || t.vod);
@@ -387,7 +389,7 @@ footer a{color:var(--frost)}
     const extra = (clip ? `<a class="play clipb" href="${esc(clip)}" target="_blank" rel="noopener">▶ Watch the moment ↗</a>` : "")
                 + (saga ? `<a class="play saga" href="${esc(saga)}">📖 Read the saga</a>` : "")
                 + (full ? `<a class="play vod" href="${esc(full)}" target="_blank" rel="noopener">◉ Watch the full review ↗</a>` : "");
-    return {btn: btn + extra, title};
+    return {btn: btn + extra, title, links: {clip, saga, full}};
   }
 
   // "Line one, Line two— Line three": break after the dash, and at the last ", Capital" before it
@@ -402,23 +404,10 @@ footer a{color:var(--frost)}
     return [head.slice(0, c.index + 1), head.slice(c.index + c[0].length), tail];
   }
 
-  function history(tries) {
-    if (tries.length < 2) return "";
-    let n = 0;
-    const items = tries.map(r => r.legacy
-      ? `<li>Before the trials${r.date ? " · " + date(r.date) : ""}${r.bt_score != null ? ` · BT ${num(r.bt_score)}` : ""}</li>`
-      : (n++, r.valhalla)
-      ? `<li class="ok">${ord(n)} try · ${date(r.date)} · Reached Valhalla${r.bt_score != null ? ` · BT ${num(r.bt_score)}` : ""}</li>`
-      : r.ocean
-      ? `<li>${ord(n)} try · ${date(r.date)} · Sailed for another ocean</li>`
-      : `<li>${ord(n)} try · ${date(r.date)} · ${r.short_minutes} minute${r.short_minutes == 1 ? "" : "s"} short</li>`).join("");
-    return `<details><summary>${tries.length} attempts in the saga</summary><ol>${items}</ol></details>`;
-  }
-
   // BT's six marks for a game that reached Valhalla, 0-4 golden toothpicks each (0 shows four empty ones).
   // In reviews.json: "marks": {"originality":3,"gameplay":4,"graphics":2,"sound":4,"controls":3,"replay":3}
   // Each row: the plain word big on top, BT's Viking name small below it.
-  // Any mark left out is skipped; with none at all the card looks as it always did.
+  // All six are on every card. One that's left out says "Not scored"; a game that fell short gets no toothpicks at all.
   const MARKS = [
     ["originality", "🧭", "Originality", "Uncharted Waters"],
     ["gameplay", "⚔️", "Fun", "Battle Joy"],
@@ -428,14 +417,18 @@ footer a{color:var(--frost)}
     ["replay", "🍻", "Replayability", "Einherjar's Return"],
   ];
   const pickSvg = on => `<svg class="${on ? "on" : ""}" viewBox="0 0 13 26" aria-hidden="true"><g transform="rotate(16 6.5 13)" fill="currentColor"><circle cx="6.5" cy="1.7" r="1.35"/><circle cx="6.5" cy="4.3" r="1.35"/><path d="M5.6 6h1.8l.3 9L6.5 25.6 5.3 15z"/></g></svg>`;
-  function marks(r) {
-    const m = r.marks && typeof r.marks === "object" ? r.marks : {};
+  function six(r) {
+    const m = r.marks && typeof r.marks === "object" ? r.marks : {}, has = k => m[k] != null && Number.isFinite(Number(m[k]));
+    const some = r.valhalla && MARKS.some(([k]) => has(k)), kind = !r.valhalla ? "never" : some ? "scored" : "wait";
+    const head = {scored: "Golden toothpicks", wait: "Categories not scored yet", never: r.ocean ? "No toothpicks: another ocean" : "No toothpicks: it never reached Valhalla"}[kind];
     const rows = MARKS.map(([k, icon, plain, viking]) => {
-      if (m[k] == null || !Number.isFinite(Number(m[k]))) return "";
-      const n = Math.max(0, Math.min(4, Math.round(Number(m[k]))));
-      return `<li class="${n === 4 ? "top4" : ""}"><span class="ic" aria-hidden="true">${icon}</span><span class="nm"><b>${esc(plain)}</b> <i>${esc(viking)}</i></span><span class="tp" role="img" aria-label="${n} out of 4 golden toothpicks">${[1,2,3,4].map(x => pickSvg(x <= n)).join("")}</span></li>`;
+      const n = kind === "scored" && has(k) ? Math.max(0, Math.min(4, Math.round(Number(m[k])))) : null;
+      const right = n != null ? `<span class="tp" role="img" aria-label="${n} out of 4 golden toothpicks">${[1,2,3,4].map(x => pickSvg(x <= n)).join("")}</span>`
+        : kind === "never" ? `<span class="tp" aria-hidden="true">${pickSvg(false).repeat(4)}</span>`
+        : `<span class="ns">${kind === "scored" ? "Not scored" : "–"}</span>`;
+      return `<li class="${n === 4 ? "top4" : ""}"><span class="ic" aria-hidden="true">${icon}</span><span class="nm"><b>${esc(plain)}</b> <i>${esc(viking)}</i></span>${right}</li>`;
     }).join("");
-    return rows ? `<ul class="marks">${rows}</ul>` : "";
+    return `<div class="six ${kind}"><div class="sh">${head}</div><ul class="marks">${rows}</ul></div>`;
   }
 
   // How long BT has played each game, every stream added up. The overlay writes playtime.json.
@@ -443,9 +436,29 @@ footer a{color:var(--frost)}
   const played = new Map();
   const hm = s => { const m = Math.floor(s / 60); return m >= 60 ? `${Math.floor(m/60)}h ${String(m%60).padStart(2,"0")}m` : `${m}m`; };
   const total = g => played.get(nameKey(g.latest.game)) ?? (g.latest.played_seconds || 0);
-  // for a game that fell short: only when it's more than the time the card already shows
-  const allTime = r => { const t = played.get(nameKey(r.game)) || 0; return t >= (r.played_seconds || 0) + 60 ? t : 0; };
+  // The drawing for a game without a picture: the longship and the hall, in the colors picked by the game's name.
+  // The retro look shows the pixel version (.pix, drawn in look/cards.css).
+  const SHIP = `<path d="M0-46V2" stroke="#3a2414" stroke-width="3"/><path d="M-25-43Q0-49 25-43Q31-24 23-9Q0-3-23-9Q-31-24-25-43Z" fill="#e9dcc0"/><path d="M-15-45Q-19-26-13-7L-4-6Q-7-26-5-46ZM5-46Q8-26 5-6L14-7Q20-26 15-45Z" fill="#b23a2c"/><path d="M-52-20Q-56-32-45-31Q-49-27-46-18Q-41 0-26 1H26Q41 0 46-18Q49-28 43-33Q54-33 52-18Q47 15 26 17H-26Q-47 15-52-20Z" fill="#6e4322"/><path d="M-45-4Q-38 8-26 9H26Q38 8 45-4" fill="none" stroke="#b98243" stroke-width="2"/>${[-24,-12,0,12,24].map((x,i)=>`<circle cx="${x}" cy="3" r="5.4" fill="${i%2?"#28528a":"#b23a2c"}" stroke="#d9b15a" stroke-width="1.4"/>`).join("")}`;
+  function art(r) {
+    const n = [...key(r.game)].reduce((t, c) => (t * 31 + c.charCodeAt(0)) >>> 0, 7), p = n % 4, v = r.valhalla, flip = r.ocean;
+    const ship = v ? [205, 124, 1] : r.ocean ? [120, 122, .95] : [92, 124, .95];
+    const hall = `<g><path d="M272 110L318 20L364 110Z" fill="#ffe08a" opacity=".22"/><circle cx="318" cy="76" r="58" fill="#ffd76a" opacity=".2"/><path d="M284 110V72L318 42L352 72V110Z" fill="#8a5a22"/><path d="M276 76L318 36L360 76L354 80L318 47L282 80Z" fill="#e8b94a"/><path d="M276 76Q268 70 272 62Q276 70 282 71ZM360 76Q368 70 364 62Q360 70 354 71Z" fill="#e8b94a"/><path d="M305 110V82Q318 68 331 82V110Z" fill="#fff0b8"/><path d="M250 110Q318 98 380 110Z" fill="#1a2436"/></g>`;
+    return `<svg viewBox="0 0 360 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="#fff" opacity=".8"><circle cx="40" cy="22" r="1.2"/><circle cx="96" cy="44" r="1"/><circle cx="150" cy="18" r="1.4"/><circle cx="214" cy="36" r="1"/><circle cx="262" cy="16" r="1.2"/><circle cx="330" cy="26" r="1"/></g>
+      <path d="M-10 ${50 + n % 14}Q70 ${6 + n % 20} 150 46T380 28V58Q250 62 160 78T-10 84Z" fill="var(--l)" opacity=".22"/>
+      <circle cx="${v ? 70 : 290 - n % 60}" cy="38" r="15" fill="#f6edd2" opacity=".92"/>
+      <path d="M0 110L46 62L78 88L126 50L170 96L214 66L262 100L306 58L360 104V112H0Z" fill="#16233f" opacity=".85"/><path d="M126 50L142 67L131 64L124 72L113 64ZM306 58L321 72L309 69L300 76L294 70Z" fill="#dfe8f6" opacity=".55"/>
+      <path d="M0 110L60 88L120 108L190 94L250 109L320 92L360 106V114H0Z" fill="#0d172b"/>
+      ${v ? hall : ""}
+      <rect y="106" width="360" height="64" fill="#0f2740"/>
+      <g transform="translate(${ship[0]} ${ship[1]}) scale(${flip ? -ship[2] : ship[2]} ${ship[2]})">${SHIP}</g>
+      <path d="M0 136q15-9 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0V170H0Z" fill="#15385a"/><path d="M0 151q20-9 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0V170H0Z" fill="#0c243c"/>
+      ${v || flip ? "" : `<g fill="#c8d4e6" opacity=".2"><ellipse cx="270" cy="104" rx="130" ry="15"/><ellipse cx="330" cy="86" rx="90" ry="13"/><ellipse cx="200" cy="120" rx="90" ry="8"/></g>`}
+    </svg><div class="pix"><b></b><u></u><em></em><s></s></div>`;
+  }
+  const artClass = r => `banner art p${[...key(r.game)].reduce((t, c) => (t * 31 + c.charCodeAt(0)) >>> 0, 7) % 4}${r.ocean ? " oc" : ""}`;
 
+  // Every card has the same parts in the same places, so they all come out the same height (look/cards.css).
   function card(g, i) {
     const r = g.latest, n = g.tries.filter(t => !t.legacy).length;
     // the card picture: the newest try that has one (only our own cards/ files)
@@ -456,8 +469,6 @@ footer a{color:var(--frost)}
     const when = r.date ? `${n > 1 ? "Last reviewed" : "Reviewed"} ${date(r.date)}` : "";
     const delay = `style="animation-delay:${Math.min(i, 12) * 40}ms"`;
     const L = linkBits(g.tries);
-    const req = (r.requested_by ? `<div class="req">Requested by <b>@${esc(r.requested_by)}</b></div>` : "")
-              + (genresOf(r).length ? `<div class="genres">${genresOf(r).map(x => `<span>${esc(x)}</span>`).join("")}</div>` : "");
     if (g.old) {
       const meta = [r.publisher, r.year, r.system].filter(Boolean).map(esc).join(" · ");
       const tp = Number(r.toothpicks) || 0;
@@ -478,43 +489,32 @@ footer a{color:var(--frost)}
         ${L.btn}
       </article>`;
     }
-    if (r.valhalla) {
-      const votes = r.chat_votes ? `${r.chat_votes} vote${r.chat_votes == 1 ? "" : "s"}` : "no votes";
-      return `<article class="card v" ${delay}>
-        ${banner}
-        <div class="top"><span class="badge v">⚔ Valhalla</span><span class="date">${when}</span></div>
-        ${L.title(r.game)}
-        ${req}
-        <div class="meta"><b>${hm(total(g))}</b> played</div>
-        <div class="shields">
+    const v = r.valhalla, l = link(g.tries), a = L.links, pct = Math.max(2, Math.min(100, (r.played_seconds / trialOf(r)) * 100));
+    const votes = r.chat_votes ? `${r.chat_votes} vote${r.chat_votes == 1 ? "" : "s"}` : "no votes";
+    const info = [`<b>${hm(total(g))}</b> played`, r.requested_by ? `for <i>@${esc(r.requested_by)}</i>` : "", genresOf(r).map(esc).join(", ")].filter(Boolean).join(" · ");
+    const go = (cls, url, text, label) => url ? `<a class="play ${cls}" href="${esc(url)}"${cls === "saga" ? "" : ` target="_blank" rel="noopener"`} aria-label="${label}: ${esc(r.game)}">${text}</a>` : "";
+    const zone = v ? `<div class="shields">
           ${shield("", "BT", r.bt_score, "BT's score")}
           <span class="vs">vs</span>
           ${shield("chat", "CHAT", r.chat_avg, votes)}
         </div>
-        <div class="verdict"><strong>${r.bt_score != null && r.chat_avg != null ? (Math.abs(r.bt_score - r.chat_avg) < 0.5 ? "BT and chat agree" : r.bt_score > r.chat_avg ? "BT liked it more" : "Chat liked it more") : "Worthy of a full review"}</strong> · Chat: ${votes}</div>
-        ${marks(r)}
-        ${r.note ? `<blockquote>“${esc(r.note)}”</blockquote>` : ""}
-        ${L.btn}
-        ${history(g.tries)}
-      </article>`;
-    }
-    const pct = Math.max(2, Math.min(100, (r.played_seconds / trialOf(r)) * 100));
-    return `<article class="card s" ${delay}>
-        ${banner}
-      <div class="top">${r.ocean ? `<span class="badge oc">Another Ocean</span>` : `<span class="badge s">Fell Short</span>`}<span class="date">${when}</span></div>
-      ${L.title(r.game)}
-      ${req}
-      ${r.ocean ? `<div class="short oc">Meant for <em>another ocean</em></div>` : `<div class="short"><em>${r.short_minutes} minute${r.short_minutes == 1 ? "" : "s"}</em> short of Valhalla</div>`}
+        <div class="verdict"><strong>${r.bt_score != null && r.chat_avg != null ? (Math.abs(r.bt_score - r.chat_avg) < 0.5 ? "BT and chat agree" : r.bt_score > r.chat_avg ? "BT liked it more" : "Chat liked it more") : "Worthy of a full review"}</strong>${r.chat_votes ? ` · ${votes}` : ""}</div>`
+      : `${r.ocean ? `<div class="short oc">Meant for <em>another ocean</em></div>` : `<div class="short"><em>${r.short_minutes} minute${r.short_minutes == 1 ? "" : "s"}</em> short of Valhalla</div>`}
       <div class="voyage" aria-label="Lasted ${clock(r.played_seconds)} of ${clock(trialOf(r))}">
         <div class="track"><div class="fill" style="width:${pct}%"></div><div class="gate" title="Valhalla"></div>
           <svg class="ship" style="left:${pct}%;font-size:0" width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><path d="M17 1v14" stroke="#efe4cc" stroke-width="1.6"/><path d="M17 2l9 9h-9z" fill="#c9493a"/><path d="M17 2l-8 9h8z" fill="#efe4cc"/><path d="M1 15h32l-5 7H6z" fill="#7a4a24"/><path d="M1 15c-1-3 1-5 3-5M33 15c1-3-1-5-3-5" stroke="#7a4a24" stroke-width="2" fill="none"/></svg>
         </div>
         <div class="vlabels"><span>Lasted ${clock(r.played_seconds)}</span><span>${clock(trialOf(r))}</span></div>
-      </div>
-      <div class="meta">${esc(r.comment)}${allTime(r) ? ` <b>${hm(allTime(r))}</b> played in all.` : ""}</div>
-      ${r.ocean && r.note ? `<blockquote>“${esc(r.note)}”</blockquote>` : ""}
-      ${L.btn}
-      ${history(g.tries)}
+      </div>`;
+    return `<article class="card u ${v ? "v" : "s"}" ${delay}>
+      ${banner || `<div class="${artClass(r)}">${art(r)}</div>`}
+      <div class="top">${v ? `<span class="badge v">⚔ Valhalla</span>` : r.ocean ? `<span class="badge oc">Another Ocean</span>` : `<span class="badge s">Fell Short</span>`}<span class="date">${when}</span></div>
+      ${L.title(r.game)}
+      <div class="meta${info.replace(/<[^>]*>/g, "").length > 46 ? " long" : ""}">${info}</div>
+      <div class="zone">${zone}</div>
+      ${six(r)}
+      <div class="say"><p class="${r.note ? "q" : ""}${String(r.note || "").length > 150 ? " lg" : ""}">${r.note ? `“${esc(r.note)}”` : esc(r.comment)}</p></div>
+      <div class="row">${go(l.exact ? "" : "find", l.url, l.exact ? "▶ Play" : "Find it", l.exact ? "Play" : "Find")}${go("saga", a.saga, "📖 Saga", "Read the saga")}${go("clipb", a.clip, "▶ Moment", "Watch the moment")}${go("vod", a.full, "◉ Review", "Watch the full review")}</div>
     </article>`;
   }
 
