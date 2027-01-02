@@ -1406,7 +1406,7 @@ window.VALHALLA_REVIEWS = {
 			"date": "2027-01-01 10:59:50",
 			"end_unix": 1798819190,
 			"game": "Barely Welded",
-			"genre": "",
+			"genre": "Action, Roguelike",
 			"id": 1798819190089,
 			"image": "cards/barely-welded-1798817626.jpg",
 			"legacy": false,
@@ -1419,7 +1419,7 @@ window.VALHALLA_REVIEWS = {
 				"replay": 3,
 				"sound": 4
 			},
-			"note": "Barely Welded feels like a solid sandbox where you pick up scrap and build weapons. The controls are smooth and the music has a catchy robotic western vibe. It reminds me of old point-and-click games but needs a mini-map for navigation. !review note I certainly think the game is fun. !review genre Action, Roguelike",
+			"note": "Barely Welded feels like a solid sandbox where you pick up scrap and build weapons. The controls are smooth and the music has a catchy robotic western vibe. It reminds me of old point-and-click games but needs a mini-map for navigation. I certainly think the game is fun.",
 			"ocean": false,
 			"overtime_seconds": 472,
 			"played_seconds": 1072,

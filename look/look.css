@@ -34,8 +34,8 @@ html[data-look=retro] .scene{display:block;position:absolute;inset:0;width:100%;
   -webkit-mask-image:linear-gradient(#000 calc(100% - 50px),transparent);mask-image:linear-gradient(#000 calc(100% - 50px),transparent)}
 html[data-look=retro] .runes{color:var(--green);opacity:1;font:400 20px/1.2 var(--sm);letter-spacing:.12em}
 html[data-look=retro] header .runes{font-size:0}
-html[data-look=retro] header .runes::before{content:"1 PLAYER   10 MINUTES";font-size:22px;white-space:pre}
-html[data-look=retro] header:has(.links) .runes::before{content:"PRESS ! TO START"}
+html[data-look=retro] header:not(:has(.links)) .runes{display:none}
+html[data-look=retro] header:has(.links) .runes::before{content:"PRESS ! TO START";font-size:22px;white-space:pre}
 html[data-look=retro] .kicker{font:400 26px/1.2 var(--sm);letter-spacing:.1em;color:var(--cyan);margin:14px 0 14px;text-shadow:0 0 12px #5ff3ff88}
 html[data-look=retro] h1{font:400 clamp(30px,4.5vw,54px)/1.25 var(--big);background:none;color:var(--gold);filter:none;text-transform:uppercase;text-wrap:balance;
   text-shadow:4px 4px 0 #c0267e,8px 8px 0 #3a1478,0 0 34px #ff4fd880}
