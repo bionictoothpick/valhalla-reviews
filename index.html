@@ -78,6 +78,13 @@ h1{font-family:"Cinzel Decorative",Cinzel,serif;font-weight:900;font-size:clamp(
 .queue .none{margin:0;padding:10px 0 8px;border-top:1px solid #e8b94a26;color:var(--bone-dim)}
 @media (max-width:560px){.queue{padding:16px 16px 8px}.queue .game{font-size:17px}.queue .live .badge{order:-1}.queue .live .game{flex-basis:100%;order:1;font-size:20px}.queue .live .play{order:2}}
 
+/* ---------- time played: the queue's box ---------- */
+.queue .time{flex:none;font-family:Cinzel,serif;font-weight:700;font-size:18px;color:var(--gold-hi);white-space:nowrap}
+.hours details{margin:0;border-top:1px solid #e8b94a26;padding:10px 0 6px}
+.hours details[open] summary{margin-bottom:10px}
+html[data-look=retro] .queue .time{font:400 25px/1.2 "Jersey 10","Press Start 2P",monospace;letter-spacing:.03em;color:#6dff6b}
+html[data-look=retro] .hours details{border-top-color:#ffffff24}
+
 /* ---------- controls ---------- */
 .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:26px}
 .tabs{display:flex;background:#0f1424;border:1px solid #263049;border-radius:999px;padding:4px}
@@ -115,7 +122,8 @@ select{font:inherit;font-size:15px;color:var(--bone);background:#0f1424;border:1
 .badge.s{background:#222a3b;color:var(--frost);border:1px solid #33415f}
 .short.oc em{color:#7fd6cf}
 .badge.oc{background:#16343a;color:#9fe3dc;border:1px solid #2f6b6f}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px}
+.top .badge{white-space:nowrap}
 .date{font-size:13.5px;color:var(--ash)}
 h2{font-family:Cinzel,serif;font-weight:700;font-size:26px;line-height:1.15;margin:12px 0 4px;color:var(--bone);overflow-wrap:anywhere}
 .card.v h2{color:var(--gold-hi);text-shadow:0 2px 0 #2b1806}
@@ -264,6 +272,7 @@ footer a{color:var(--frost)}
 <main class="wrap">
   <section class="stats" id="stats" aria-label="Totals"></section>
   <section class="queue" id="queue" aria-labelledby="q-title" hidden></section>
+  <section class="queue hours" id="hours" aria-labelledby="h-title" hidden></section>
   <div class="rule"></div>
   <div class="controls">
     <div class="tabs" role="group" aria-label="Show">
@@ -429,6 +438,14 @@ footer a{color:var(--frost)}
     return rows ? `<ul class="marks">${rows}</ul>` : "";
   }
 
+  // How long BT has played each game, every stream added up. The overlay writes playtime.json.
+  const nameKey = s => key(s) || String(s).trim().toLowerCase();
+  const played = new Map();
+  const hm = s => { const m = Math.floor(s / 60); return m >= 60 ? `${Math.floor(m/60)}h ${String(m%60).padStart(2,"0")}m` : `${m}m`; };
+  const total = g => played.get(nameKey(g.latest.game)) ?? (g.latest.played_seconds || 0);
+  // for a game that fell short: only when it's more than the time the card already shows
+  const allTime = r => { const t = played.get(nameKey(r.game)) || 0; return t >= (r.played_seconds || 0) + 60 ? t : 0; };
+
   function card(g, i) {
     const r = g.latest, n = g.tries.filter(t => !t.legacy).length;
     // the card picture: the newest try that has one (only our own cards/ files)
@@ -436,7 +453,7 @@ footer a{color:var(--frost)}
     for (let k = g.tries.length - 1; k >= 0 && !pic; k--)
       if (/^cards\/[a-z0-9-]+\.jpg$/.test(String(g.tries[k].image || ""))) pic = g.tries[k].image;
     const banner = pic ? `<a class="banner" href="${pic}" target="_blank" rel="noopener"><img src="${pic}" alt="${esc(r.game)}" loading="lazy"></a>` : "";
-    const tryTxt = n > 1 ? ` · ${ord(n)} try` : "";
+    const when = r.date ? `${n > 1 ? "Last reviewed" : "Reviewed"} ${date(r.date)}` : "";
     const delay = `style="animation-delay:${Math.min(i, 12) * 40}ms"`;
     const L = linkBits(g.tries);
     const req = (r.requested_by ? `<div class="req">Requested by <b>@${esc(r.requested_by)}</b></div>` : "")
@@ -462,14 +479,13 @@ footer a{color:var(--frost)}
       </article>`;
     }
     if (r.valhalla) {
-      const over = r.overtime_seconds ? ` <span>(+${clock(r.overtime_seconds)} in Valhalla)</span>` : "";
       const votes = r.chat_votes ? `${r.chat_votes} vote${r.chat_votes == 1 ? "" : "s"}` : "no votes";
       return `<article class="card v" ${delay}>
         ${banner}
-        <div class="top"><span class="badge v">⚔ Valhalla</span><span class="date">${date(r.date)}${tryTxt}</span></div>
+        <div class="top"><span class="badge v">⚔ Valhalla</span><span class="date">${when}</span></div>
         ${L.title(r.game)}
         ${req}
-        <div class="meta"><b>${clock(r.played_seconds)}</b> played${over}</div>
+        <div class="meta"><b>${hm(total(g))}</b> played</div>
         <div class="shields">
           ${shield("", "BT", r.bt_score, "BT's score")}
           <span class="vs">vs</span>
@@ -485,7 +501,7 @@ footer a{color:var(--frost)}
     const pct = Math.max(2, Math.min(100, (r.played_seconds / trialOf(r)) * 100));
     return `<article class="card s" ${delay}>
         ${banner}
-      <div class="top">${r.ocean ? `<span class="badge oc">Another Ocean</span>` : `<span class="badge s">Fell Short</span>`}<span class="date">${date(r.date)}${tryTxt}</span></div>
+      <div class="top">${r.ocean ? `<span class="badge oc">Another Ocean</span>` : `<span class="badge s">Fell Short</span>`}<span class="date">${when}</span></div>
       ${L.title(r.game)}
       ${req}
       ${r.ocean ? `<div class="short oc">Meant for <em>another ocean</em></div>` : `<div class="short"><em>${r.short_minutes} minute${r.short_minutes == 1 ? "" : "s"}</em> short of Valhalla</div>`}
@@ -495,7 +511,7 @@ footer a{color:var(--frost)}
         </div>
         <div class="vlabels"><span>Lasted ${clock(r.played_seconds)}</span><span>${clock(trialOf(r))}</span></div>
       </div>
-      <div class="meta">${esc(r.comment)}</div>
+      <div class="meta">${esc(r.comment)}${allTime(r) ? ` <b>${hm(allTime(r))}</b> played in all.` : ""}</div>
       ${r.ocean && r.note ? `<blockquote>“${esc(r.note)}”</blockquote>` : ""}
       ${L.btn}
       ${history(g.tries)}
@@ -525,7 +541,7 @@ footer a{color:var(--frost)}
       new: (a, b) => stamp(b.latest).localeCompare(stamp(a.latest)),
       bt: (a, b) => score(b, "bt_score") - score(a, "bt_score"),
       chat: (a, b) => score(b, "chat_avg") - score(a, "chat_avg"),
-      played: (a, b) => b.latest.played_seconds - a.latest.played_seconds,
+      played: (a, b) => total(b) - total(a),
       name: (a, b) => a.latest.game.localeCompare(b.latest.game),
     };
     list.sort(sorters[sort]);
@@ -583,6 +599,24 @@ footer a{color:var(--frost)}
   }
   fetch("queue.json?ts=" + Date.now(), {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(showQueue).catch(() => {});
 
+  function showHours(d) {
+    if (!d || !Array.isArray(d.games)) return;
+    const list = d.games.filter(g => g && g.game && Number(g.seconds) >= 60).sort((a, b) => b.seconds - a.seconds), now = d.playing;
+    for (const g of list) played.set(nameKey(g.game), Number(g.seconds));
+    // the overlay repeats "seen" every 20 minutes, like the game on trial
+    const live = now && now.game && Date.now() / 1000 - Number(now.seen) < 35 * 60;
+    if (!list.length && !live) return;
+    const row = (g, i) => `<li><span class="pos">${i + 1}</span><span class="game">${esc(g.game)}</span><span class="time">${hm(g.seconds)}</span></li>`;
+    const TOP = 5, rest = list.slice(TOP);
+    const box = document.getElementById("hours");
+    box.innerHTML = (live ? `<div class="live"><span class="badge v">Playing now</span><span class="game">${esc(now.game)}</span>${Number(now.seconds) >= 60 ? `<span class="time">${hm(now.seconds)} so far</span>` : ""}</div>` : "")
+      + `<div class="q-head"><h2 id="h-title">Time played</h2><span>${list.length} game${list.length === 1 ? "" : "s"}, ${hm(list.reduce((t, g) => t + Number(g.seconds), 0))} in all</span></div>`
+      + `<ol>${list.slice(0, TOP).map(row).join("")}</ol>`
+      + (rest.length ? `<details><summary>${rest.length} more game${rest.length === 1 ? "" : "s"}</summary><ol>${rest.map((g, i) => row(g, i + TOP)).join("")}</ol></details>` : "");
+    box.hidden = false;
+  }
+  const hours = fetch("playtime.json?ts=" + Date.now(), {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(showHours).catch(() => {});
+
   // reviews.json is the real data; reviews.js is a copy so the page also works opened straight from disk
   const sagas = fetch("stories/stories.json?ts=" + Date.now(), {cache: "no-store"})
     .then(r => r.ok ? r.json() : {}).catch(() => ({}))
@@ -593,7 +627,7 @@ footer a{color:var(--frost)}
   fetch("reviews.json?ts=" + Date.now(), {cache: "no-store"})
     .then(r => r.ok ? r.json() : Promise.reject())
     .catch(() => window.VALHALLA_REVIEWS || {reviews: []})
-    .then(d => sagas.then(() => {
+    .then(d => Promise.all([sagas, hours]).then(() => {
       data = d && Array.isArray(d.reviews) ? d : {reviews: []};
       const form = String(data.request_form || "");
       if (/^https:\/\/(forms\.gle|docs\.google\.com\/forms)\//.test(form)) {
