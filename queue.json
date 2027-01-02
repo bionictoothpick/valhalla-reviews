@@ -1,5 +1,10 @@
 {
 	"max": 5,
 	"on_trial": null,
-	"queue": []
+	"queue": [
+		{
+			"game": "Water Sort Lab",
+			"link": "https://chuanlonggames.itch.io/water-sort-lab"
+		}
+	]
 }
